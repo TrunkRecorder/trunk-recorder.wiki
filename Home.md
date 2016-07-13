@@ -29,6 +29,6 @@ Note: I put all my Radio related code into ~/radio/, change this as you wish
 
 ### Running trunk recorder. 
 If all goes well you should now have the executable named recorder.  
-Once you have a config.json file created and setup for your local system, see [Project README for config.json info](https://github.com/robotastic/trunk-recorder/blob/master/README.md).  
+Once you have a config.json file created and setup for your local system, see [Project README for config.json info](https://github.com/robotastic/trunk-recorder/blob/master/README.md#configure).  
 You just need to run  
 `./recorder`
