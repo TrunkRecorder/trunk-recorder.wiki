@@ -6,6 +6,8 @@ The first step of recording a radio system, is learning about a system. [Radio R
 
 ###Frequency
 
+![](images/gqrx.png)
+
 The next step is to try and receive the control channel for the trunk system, using (GQRX)[http://gqrx.dk/]. GQRX visualizes what your SDR is receiving and makes it easy tune things. While, the system you are trying to tune in may have a lot of control channels, it is generally only transmitting on one. Type in the different frequencies to look for the active control channel.
 
 There is a good chance that when you tune to the active control channel, it will actually be a few thousand Hz above or below the frequency you tuned to. This is because the tuners on most SDRs are not super accurate. Click on the transmission to get the frequency that your SDR thinks it is at.
