@@ -13,7 +13,7 @@ Install GNU Radio with other prerequisites
 `sudo apt-get install gnuradio gr-osmosdr libhackrf-dev libuhd-dev`  
 
 Install tools to compile Trunk Recorder  
-`sudo apt-get install git cmake build-essential libboost-all-dev libusb-1.0-0.dev`  
+`sudo apt-get install git cmake build-essential libboost-all-dev libusb-1.0-0.dev libssl-dev`  
 
 Get source for Trunk Recorder  
 Note: I put all my Radio related code into ~/radio/, change this as you wish  
