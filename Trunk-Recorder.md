@@ -1,4 +1,3 @@
-# Trunk Recorder
 
 ## Installing
 * [Docker](https://github.com/robotastic/trunk-recorder/wiki/Docker-Install)
