@@ -14,7 +14,7 @@ sudo apt-get -y install autoconf automake build-essential libass-dev libfreetype
 wget http://ffmpeg.org/releases/ffmpeg-snapshot.tar.bz2
 tar xjvf ffmpeg-snapshot.tar.bz2
 cd ffmpeg
- ./configure \
+./configure \
   --pkg-config-flags="--static" \
   --bindir="$HOME/bin" \
   --enable-gpl \
