@@ -27,7 +27,10 @@ Note: I put all my Radio related code into ~/radio/, change this as you wish
     make
 
 ### squelch_base_cc.h
-You may need to copy squelch_base_cc.h into the include directory. The older version of apt-get left this file out. Copy it from another install.
+You may need to copy squelch_base_cc.h into the include directory. The older version of apt-get left this file out. Copy it from another install or, you can download the gnuradio project and copy the file from there as follows:
+
+git clone https://github.com/gnuradio/gnuradio
+cp gnuradio/gr-analog/include/gnuradio/analog/squelch_base_cc.h /usr/include/gnuradio/analog/
 
 ### Running trunk recorder. 
 If all goes well you should now have the executable named recorder.  
