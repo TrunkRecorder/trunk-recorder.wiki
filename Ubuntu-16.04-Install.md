@@ -6,24 +6,33 @@ Using a package manager is the currently preferred method from the GNU Radio Pro
 ### Using apt-get to get GNU Radio and other prerequisites for Trunk Recorder
 Update currently install packages
 
-`sudo apt-get update`  
-`sudo apt-get upgrade`
+```bash
+sudo apt-get update
+sudo apt-get upgrade
+```
 
 Install GNU Radio with other prerequisites  
-`sudo apt-get install gnuradio gr-osmosdr libhackrf-dev libuhd-dev`  
+```bash
+sudo apt-get install gnuradio gr-osmosdr libhackrf-dev libuhd-dev
+```
 
-Install tools to compile Trunk Recorder  
-`sudo apt-get install git cmake build-essential libboost-all-dev libusb-1.0-0.dev libssl-dev`  
+Install tools to compile Trunk Recorder
+```bash
+sudo apt-get install git cmake build-essential libboost-all-dev libusb-1.0-0.dev libssl-dev
+```
 
 Get source for Trunk Recorder  
 Note: I put all my Radio related code into ~/radio/, change this as you wish  
 
-`mkdir ~/radio`  
-`cd ~/radio/`  
-`git clone https://github.com/robotastic/trunk-recorder.git`  
-`cd trunk-recorder`  
-`cmake .`  
-`make`  
+```bash
+mkdir ~/radio
+cd ~/radio/
+git clone https://github.com/robotastic/trunk-recorder.git
+cd trunk-recorder
+cmake .
+make
+```
+ 
 
 ### Running trunk recorder. 
 If all goes well you should now have the executable named recorder.  
