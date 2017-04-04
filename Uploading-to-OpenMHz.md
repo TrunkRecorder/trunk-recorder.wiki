@@ -4,10 +4,10 @@ In order to upload files, they have to be encoded as a High-Efficiency AAC. This
 
 If you are not going to be changing the source code, another option is to use Docker. I have some pre-built images which make it really easy to get started and have FFMpeg compiled in. I put together a Docker Compose file to make everything easy:  [https://github.com/robotastic/trunk-recorder-docker](https://github.com/robotastic/trunk-recorder-docker)
 
-##FFMPEG Install
+## FFMPEG Install
 
 Install for Ubuntu 16.04. This is a minimal install, check out the FFMPEG docs if you want more libraries enables.
-````
+```bash
 sudo apt-get update
 sudo apt-get -y install autoconf automake build-essential libass-dev libfreetype6-dev \
   libtool pkg-config texinfo zlib1g-dev yasm libfdk-aac-dev
@@ -23,4 +23,4 @@ cd ffmpeg
   --enable-nonfree
 make
 sudo make install
-````
+```
