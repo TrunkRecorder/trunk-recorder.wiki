@@ -15,7 +15,7 @@ GNU Radio may be installed by manually compiling from source, [the PyBOMBS](http
 Using the Ubuntu package repository and the APT package manager is the currently preferred method for [installing GNU Radio](http://gnuradio.org/redmine/projects/gnuradio/wiki/InstallingGR): 
  
 ```bash
-sudo apt-get install gnuradio gr-osmosdr libhackrf-dev libuhd-dev
+sudo apt-get install gnuradio-dev gr-osmosdr libhackrf-dev libuhd-dev
 ```
 
 ### Install tools to compile Trunk Recorder
