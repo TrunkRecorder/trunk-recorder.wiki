@@ -5,11 +5,18 @@
 
 ## Installing
 * [Docker](https://github.com/robotastic/trunk-recorder/wiki/Docker-Install)
-* [Ubuntu 16.04](https://github.com/robotastic/trunk-recorder/wiki/Ubuntu-16.04-Install)
+* [Ubuntu](https://github.com/robotastic/trunk-recorder/wiki/Ubuntu)
+* [macOS](https://github.com/robotastic/trunk-recorder/wiki/macOS)
 * [Raspberry Pi - Jessie](https://github.com/robotastic/trunk-recorder/wiki/Raspberry-Pi-Jessie-Install)
+
+## Building
+* [Building Trunk Recorder](https://github.com/robotastic/trunk-recorder/wiki/Building-Trunk-Recorder)
 
 ## Setup
 * [Configuring a system](https://github.com/robotastic/trunk-recorder/wiki/Configuring-a-System)
+
+## Running
+* [Running Trunk Recorder](https://github.com/robotastic/trunk-recorder/wiki/Running-Trunk-Recorder)
 
 ## Playback & Sharing
 By default, Trunk Recorder just dumps a lot of recorded files into a directory. Here are a couple of options to make it easier to browse through recordings and share them on the Internet.
