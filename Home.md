@@ -5,6 +5,7 @@
 
 ## Installing
 * [Docker](https://github.com/robotastic/trunk-recorder/wiki/Docker-Install)
+* [ArchLinux](https://github.com/robotastic/trunk-recorder/wiki/Arch-Linux)
 * [Ubuntu](https://github.com/robotastic/trunk-recorder/wiki/Ubuntu)
 * [macOS](https://github.com/robotastic/trunk-recorder/wiki/macOS)
 * [Raspberry Pi - Jessie](https://github.com/robotastic/trunk-recorder/wiki/Raspberry-Pi-Jessie-Install)
@@ -25,4 +26,3 @@ By default, Trunk Recorder just dumps a lot of recorded files into a directory. 
 
 ___
 * [FAQ](https://github.com/robotastic/trunk-recorder/wiki/FAQ)
-
