@@ -5,7 +5,7 @@
 
 Follow [the instructions from the MacPorts project to install the appropriate version of MacPorts](https://www.macports.org/install.php) for your version of macOS.
 
-If you have already installed MacPorts, make sure your ports tree is up to date.
+If you have already installed MacPorts, make sure your ports tree is up to date:
 ```bash
 sudo port selfupdate
 ```
