@@ -23,4 +23,10 @@ sudo port install gnuradio uhd gr-osmosdr
 sudo port install cmake boost uhd libusb
 ```
 
+### Install tools for OpenMHz
+If you are interested in uploading recordings to OpenMHz, install FFMPEG to convert the Wav files to M4a.
+```bash
+sudo port install ffmpeg +nonfree
+```
+
 ### Proceed to [building Trunk Recorder](https://github.com/robotastic/trunk-recorder/wiki/Building-Trunk-Recorder).
