@@ -1,6 +1,6 @@
 ## Research
 
-The first step of recording a radio system, is learning about a system. [Radio Reference](http://www.radioreference.com/apps/db/?coid=1) is a great place to do that. Search for you location and then select the system you are trying to record. Take note of the control channels that he system uses.
+The first step of recording a radio system, is learning about a system. [Radio Reference](http://www.radioreference.com/apps/db/?coid=1) is a great place to do that. Search for you location and then select the system you are trying to record. Take note of the control channels that the system uses.
 
 ## Tuning the source
 
