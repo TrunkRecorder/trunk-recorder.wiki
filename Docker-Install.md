@@ -1,3 +1,3 @@
-If you are not going to be modifying the source code, a docker based install is the easiest way to get start. I have uploaded a pre-built trunk-recorder docker image to DockerHub. It has gnuradio and FFMPEG built into it, so it should be ready to go.
+If you are not going to be modifying the source code, a docker based install is the easiest way to get started. I have uploaded a pre-built trunk-recorder docker image to DockerHub. It has gnuradio and FFMPEG built into it, so it should be ready to go.
 
 I have created a docker-compose file to make things super easy: [https://github.com/robotastic/trunk-recorder-docker](https://github.com/robotastic/trunk-recorder-docker)
