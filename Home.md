@@ -18,6 +18,7 @@
 
 ## Running
 * [Running Trunk Recorder](https://github.com/robotastic/trunk-recorder/wiki/Running-Trunk-Recorder)
+* [Uploading to OpenMHz](https://github.com/robotastic/trunk-recorder/wiki/Uploading-to-OpenMHz) _Optional Step_
 
 ## Playback & Sharing
 By default, Trunk Recorder just dumps a lot of recorded files into a directory. Here are a couple of options to make it easier to browse through recordings and share them on the Internet.
