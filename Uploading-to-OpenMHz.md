@@ -2,7 +2,7 @@ I have created a portal called [OpenMHz](https://openmhz.com) that makes it easy
 
 In order to upload files, they have to be encoded as a High-Efficiency AAC. This is a compact audio format that most browsers and phones support. The FFMPEG utility supports converting .wav files to AAC-HE, as long as the libfdk-acc was compiled in. I have a short write-up on how to do that below. 
 
-**If you are having any problems with FFMPEG, check there! Basically, if you are not seeing an .m4a file next to your .wav, checkout the full guide.** The full FFMPEG guide is available here: [https://trac.ffmpeg.org/wiki/CompilationGuide/Ubuntu](https://trac.ffmpeg.org/wiki/CompilationGuide/Ubuntu) 
+**If you are having any problems with FFMPEG, like you are not seeing an .m4a file next to your .wav, checkout the full FFMPEG guide:** [https://trac.ffmpeg.org/wiki/CompilationGuide/Ubuntu](https://trac.ffmpeg.org/wiki/CompilationGuide/Ubuntu) 
 
 
 
