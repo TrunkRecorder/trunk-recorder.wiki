@@ -63,7 +63,7 @@ These are the steps I'm using to do a minimal install of GNURadio and trunk-reco
 
 1. make 
 
---edit source.h, main.cc and source.cc in trunk-recorder/ to remove references to UHD, USRP and OpenSSL as failure points were reached and re-run (and possibly '#include "uploaders/call_uploader.h' from trunk-recorder/call.h)
+    --edit source.h, main.cc and source.cc in trunk-recorder/ to remove references to UHD, USRP and OpenSSL as failure points were reached and re-run (and possibly '#include "uploaders/call_uploader.h' from trunk-recorder/call.h)
 
 1. cp rtl udev rules
 
