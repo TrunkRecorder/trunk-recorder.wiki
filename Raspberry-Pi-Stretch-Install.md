@@ -40,26 +40,23 @@ network={
       - Select **Yes** to the question **Would you like the SSH server to be enabled?** and press <kbd>Enter</kbd>.
 
 # Setup
+(It takes about 15 - 30 minutes for this section.)
   * This will get updated information for your system.
   * Upgrade to the latest version of already installed components.
   * Then install new components needed for the building and running of trunk-recorder.
 ```
 sudo apt update
-sudo apt upgrade
-sudo apt -y install gnuradio gnuradio-dev gr-osmosdr libhackrf-dev libuhd-dev git cmake build-essential libboost-all-dev libusb-1.0-0.dev libcppunit-dev liblog4cpp5-dev libssl-dev autoconf automake libass-dev libfreetype6-dev libsdl2-dev libtheora-dev libtool libva-dev libvdpau-dev libvorbis-dev libxcb1-dev libxcb-shm0-dev libxcb-xfixes0-dev pkg-config texinfo wget zlib1g-dev
-git clone https://github.com/gnuradio/gnuradio
-cp gnuradio/gr-analog/include/gnuradio/analog/squelch_base_cc.h /usr/include/gnuradio/analog/
+sudo apt -y upgrade
+sudo apt -y install gnuradio gnuradio-dev gr-osmosdr libhackrf-dev libuhd-dev git cmake build-essential libboost-all-dev libusb-1.0-0.dev libcppunit-dev liblog4cpp5-dev libssl-dev autoconf automake libass-dev libfreetype6-dev libsdl2-dev libtheora-dev libtool libva-dev libvdpau-dev libvorbis-dev libxcb1-dev libxcb-shm0-dev libxcb-xfixes0-dev pkg-config texinfo zlib1g-dev
+git clone https://github.com/mstorsjo/fdk-aac ./ffmpeg_sources/fdk-aac/
+git clone https://github.com/FFmpeg/FFmpeg ./ffmpeg_sources/ffmpeg/
 git clone https://github.com/robotastic/trunk-recorder.git
-mkdir ~/ffmpeg_sources
-cd ~/ffmpeg_sources
-wget -O fdk-aac.tar.gz https://github.com/mstorsjo/fdk-aac/tarball/master
-tar xzvf fdk-aac.tar.gz
-wget http://ffmpeg.org/releases/ffmpeg-snapshot.tar.bz2
-tar xjvf ffmpeg-snapshot.tar.bz2
+
 ```
 # Build
+(It takes about an hour and a half to do this with a Class 10 SD Card.)
 ```
-cd ~/ffmpeg_sources/mstorsjo-fdk-aac*
+cd ~/ffmpeg_sources/fdk-aac
 autoreconf -fiv
 ./configure --prefix="$HOME/ffmpeg_build" --disable-shared
 make
@@ -70,7 +67,7 @@ PATH="$HOME/bin:$PATH" PKG_CONFIG_PATH="$HOME/ffmpeg_build/lib/pkgconfig" ./conf
 PATH="$HOME/bin:$PATH" make
 sudo make install
 
-cd ~/trunk-recorder 
+cd ~/trunk-recorder
 cmake .
 make
 ```
