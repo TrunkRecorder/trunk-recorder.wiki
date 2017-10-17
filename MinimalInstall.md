@@ -1,6 +1,6 @@
 These are the steps I'm using to do a minimal install of GNURadio and trunk-recorder without a GUI/Desktop environment or support for SDRs besides RTLs.  Please edit this if you can improve it or have suggestions.
 
-1. Install a Minimal version of Ubuntu from here: https://help.ubuntu.com/community/Installation/MinimalCD (I picked Ubuntu 17.04 "Zesty Zapus")
+1. Install a Minimal version of Ubuntu from here: https://help.ubuntu.com/community/Installation/MinimalCD (I picked Ubuntu 17.04 "Zesty Zapus", it may be better to use a LTS version instead)
 
 1. When the system gets done booting after installation, press Ctrl+Alt+F2 to get to a text shell as it will leave you in the shell where (I'm guessing) the Desktop goes.
 
