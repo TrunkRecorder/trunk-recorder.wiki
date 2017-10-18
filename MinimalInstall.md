@@ -39,7 +39,7 @@ These are the steps I'm using to do a minimal install of GNURadio and trunk-reco
 
 1. nano /usr/local/src/libosmo-dsp/configure
 
-    -comment out line 12086 "PKG_CHECK_MODULES(FFTW3F, fftw3f >= 3.2.0)"
+    -comment out line 12086 "PKG_CHECK_MODULES(FFTW3F, fftw3f >= 3.2.0)", installing pkg-config may solve this issue
 
 1. pybombs install gr-osmosdr
 
