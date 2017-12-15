@@ -12,22 +12,15 @@ This page assumes the following.
   - You have setup network access to the device by Ethernet or WiFi.
     - Simply plugging in an Ethernet cable will give you network access in most cases.
     - If you only have WiFi network availability.
+      - _You can do the following as many times as needed for multiple networks_
       - (From the console, aka plugged into a TV with a keyboard attached.)
-      - `sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`
-      - Replace `NETWORKNAME` with your networks SSID.
-      - Replace `NETWORKPASSWORD` with your network's password.
-      - Save file with <kbd>Ctrl</kbd> + <kbd>x</kbd> and press <kbd>Enter</kbd>.
-      - Restart the Pi with `sudo reboot`.
-```
-country=US
-ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
-update_config=1
-
-network={
-        ssid="NETWORKNAME"
-        psk="NETWORKPASSWORD"
-}
-```
+      - `sudo raspi-config`.
+      - Select **2 Network Options** and press <kbd>Enter</kbd>.
+      - Select **N2 Wi-fi** and press <kbd>Enter</kbd>.
+      - **Please enter SSID** and press <kbd>Enter</kbd>.
+      - **Please enter passphrase. Leave it empty if none.** and press <kbd>Enter</kbd>.
+      - Press <kbd>></kbd> and <kbd>></kbd> again to highlight **Finish** and press <kbd>Enter</kbd>.
+      - Reboot the Pi with `sudo reboot`.
   - You are at the console or have secured, enabled and established an SSH session to the device.
     - You can secure your device by changing the default password for pi.
       - `sudo raspi-config`
