@@ -1,4 +1,4 @@
-These are the steps I'm using to do a minimal install of GNURadio and trunk-recorder without a GUI/Desktop environment or support for SDRs besides RTLs.  Please edit this if you can improve it or have suggestions.
+These are the steps I used to do a minimal install of GNURadio and Trunk Recorder without a GUI/Desktop environment or support for SDRs besides RTLs.  Please edit this if you can improve it or have suggestions.
 
 1. Install a Minimal version of Ubuntu from here: https://help.ubuntu.com/community/Installation/MinimalCD (I picked Ubuntu 17.04 "Zesty Zapus", it may be better to use a LTS version instead)
 
@@ -65,8 +65,12 @@ These are the steps I'm using to do a minimal install of GNURadio and trunk-reco
 
     --edit source.h, main.cc and source.cc in trunk-recorder/ to remove references to UHD, USRP and OpenSSL as failure points were reached and re-run (and possibly '#include "uploaders/call_uploader.h' from trunk-recorder/call.h)
 
-1. cp rtl udev rules
+1. cp rtl-sdr.rules /etc/udev/rules.d/
 
-1. run rtl_test -p to get dev
+1. sudo ldconfig
 
-1. set up configure.json
+1. run rtl_test -p to get device serial numbers
+
+1. set up trunk-recorder/config.json
+
+NOTE: The modifications to Trunk Recorder included in this guide are now viewable at [rosecitytransit/trunk-recorder:kcmscanner](https://github.com/rosecitytransit/trunk-recorder/tree/kcmscanner) ([diff here](https://github.com/robotastic/trunk-recorder/commit/b703e3ba097ebaba04a69ce9178c359159bdb1a5))
