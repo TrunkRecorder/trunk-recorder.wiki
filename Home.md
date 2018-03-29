@@ -9,7 +9,6 @@
 * [[Ubuntu]]
 * [[MinimalInstall]] using a Ubuntu MinimalCD
 * [[macOS]]
-* [[Raspberry-Pi-Jessie-Install]]
 * [[Raspberry-Pi-Stretch-Install]]
 
 ## Building
