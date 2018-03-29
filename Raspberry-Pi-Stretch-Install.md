@@ -64,6 +64,10 @@ cd ~/trunk-recorder
 cmake .
 make
 ```
+# Profile
+(It takes about 15 minutes for this section.)
+
+Run the command `volk_profile` to ensure that [VOLK (Vector-Optimized Library of Kernels)](https://wiki.gnuradio.org/index.php/Volk) uses the best [SIMD (Single instruction, multiple data)](https://en.wikipedia.org/wiki/SIMD) architecture for your processor.
 # Configuration
 [Configure the system](https://github.com/robotastic/trunk-recorder#configure).
 # Run
