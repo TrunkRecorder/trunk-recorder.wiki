@@ -41,9 +41,9 @@ This page assumes the following.
 sudo apt update
 sudo apt -y upgrade
 sudo apt -y install gnuradio gnuradio-dev gr-osmosdr libhackrf-dev libuhd-dev git cmake build-essential libboost-all-dev libusb-1.0-0.dev libcppunit-dev liblog4cpp5-dev libssl-dev autoconf automake libass-dev libfreetype6-dev libsdl2-dev libtheora-dev libtool libva-dev libvdpau-dev libvorbis-dev libxcb1-dev libxcb-shm0-dev libxcb-xfixes0-dev pkg-config texinfo zlib1g-dev
-git clone https://github.com/mstorsjo/fdk-aac ./ffmpeg_sources/fdk-aac/
-git clone https://github.com/FFmpeg/FFmpeg ./ffmpeg_sources/ffmpeg/
-git clone https://github.com/robotastic/trunk-recorder.git
+git clone https://github.com/mstorsjo/fdk-aac ~/ffmpeg_sources/fdk-aac/
+git clone https://github.com/FFmpeg/FFmpeg ~/ffmpeg_sources/ffmpeg/
+git clone https://github.com/robotastic/trunk-recorder.git ~/trunk-recoder/
 
 ```
 # Build
