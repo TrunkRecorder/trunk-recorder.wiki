@@ -9,6 +9,13 @@ In order to upload files, they have to be encoded as a High-Efficiency AAC. This
 If you are not going to be changing the source code, another option is to use Docker. I have some pre-built images which make it really easy to get started and have FFMpeg compiled in. I put together a Docker Compose file to make everything easy:  [https://github.com/robotastic/trunk-recorder-docker](https://github.com/robotastic/trunk-recorder-docker)
 
 ## FFMPEG Install Quick Guide
+To install on Ubuntu 18.04 add bionic universe and multiverse package repos then follow the instructions for Ubuntu 16.04
+```bash
+sudo add-apt-repository "deb http://archive.ubuntu.com/ubuntu bionic universe"
+sudo add-apt-repository "deb http://archive.ubuntu.com/ubuntu bionic multiverse"
+sudo apt-get update
+sudo apt-get upgrade
+```
 
 Install for Ubuntu 16.04. This is a minimal install, check out the FFMPEG docs if you want more libraries enables.
 ```bash
