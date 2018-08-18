@@ -1,6 +1,12 @@
 
 ## These instructions should work on Ubuntu 16.04, 16.10, and 17.04.
 
+### For Ubunutu 18.04 add bionic universe before updating the available packages list
+
+```bash
+sudo add-apt-repository "deb http://archive.ubuntu.com/ubuntu bionic universe"
+```
+
 ### Update the list of available packages and install available upgrades
 
 ```bash
