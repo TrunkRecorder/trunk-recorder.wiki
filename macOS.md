@@ -20,7 +20,7 @@ sudo port install gnuradio uhd gr-osmosdr
 
 ### Install tools to compile Trunk Recorder
 ```bash
-sudo port install cmake boost uhd libusb
+sudo port install cmake boost uhd libusb cppunit
 ```
 
 ### Install tools for OpenMHz
