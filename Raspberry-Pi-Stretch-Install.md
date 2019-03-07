@@ -72,3 +72,26 @@ Run the command `volk_profile` to ensure that [VOLK (Vector-Optimized Library of
 [Configure the system](https://github.com/robotastic/trunk-recorder#configure).
 # Run
 `./recorder`
+
+# Fixing RTL permissions
+```Using device 0: Generic RTL2832U OEM
+usb_open error -3
+Please fix the device permissions, e.g. by installing the udev rules file rtl-sdr.rules
+Failed to open rtlsdr device #0.
+```
+
+If you are getting the above error, like I was on the ASUS Tinkerboard, you can fix this by running the following.
+
+```cd ~
+git clone git://git.osmocom.org/rtl-sdr.git
+cd rtl-sdr/
+mkdir build
+cd build
+cmake ../ -DINSTALL_UDEV_RULES=ON
+make
+sudo make install
+sudo ldconfig
+sudo reboot
+```
+
+This installs the `rtl-sdr.rules` file from the Osmocom RTL-SDR source code into your system. It's a fairly quick install and always fixes the underlying problem. Plus you get the updated RTL packages direct from source, so that's a nice bonus.
