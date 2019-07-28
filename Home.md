@@ -9,7 +9,7 @@
 * [[Ubuntu]]
 * [[MinimalInstall]] using a Ubuntu MinimalCD
 * [[macOS]]
-* [[Raspberry-Pi-Stretch-Install]]
+* [[Raspberry-Pi-Buster-Install]]
 
 ## Building
 * [[Building-Trunk-Recorder]]
