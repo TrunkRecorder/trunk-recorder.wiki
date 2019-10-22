@@ -52,17 +52,17 @@ git clone https://github.com/robotastic/trunk-recorder.git ~/trunk-recorder/
 cd ~/ffmpeg_sources/fdk-aac
 autoreconf -fiv
 ./configure --prefix="$HOME/ffmpeg_build" --disable-shared
-make
+make -j `nproc`
 make install
 
 cd ~/ffmpeg_sources/ffmpeg
 PATH="$HOME/bin:$PATH" PKG_CONFIG_PATH="$HOME/ffmpeg_build/lib/pkgconfig" ./configure --pkg-config-flags="--static" --bindir="$HOME/bin" --enable-gpl --enable-libass --enable-libfdk-aac --enable-nonfree
-PATH="$HOME/bin:$PATH" make
+PATH="$HOME/bin:$PATH" make -j `nproc`
 sudo make install
 
 cd ~/trunk-recorder
 cmake .
-make
+make -j `nproc`
 ```
 # Profile
 (It takes about 15 minutes for this section.)
