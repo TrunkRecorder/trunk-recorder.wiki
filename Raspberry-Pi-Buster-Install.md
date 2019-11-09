@@ -64,6 +64,12 @@ cd ~/trunk-recorder
 cmake .
 make -j `nproc`
 ```
+Note:  If the Pi hangs during the final make -k 'nproc' command, try this instead (it may take longer but may also prevent locking up the Pi due to all processor cores being 100% in use):
+```
+cd ~/trunk-recorder
+cmake .
+make 
+```
 # Profile
 (It takes about 15 minutes for this section.)
 
