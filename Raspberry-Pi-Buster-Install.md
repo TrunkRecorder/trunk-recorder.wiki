@@ -130,6 +130,12 @@ The fix for this is to upgrade the firmware. That will get around the heat issue
   - `sudo rpi-update`
     - When asked press <kbd>y</kbd> to confirm you wish to update the firmware and press <kbd>Enter</kbd>.
 
+---
+## RPI Swap File
+
+Follow this link to set up a swap file when running the make command. You do not need to edit the fstab as you only need the swap during the software development stage.
+
+https://www.tecmint.com/create-a-linux-swap-file/
 
 ---
 
