@@ -9,3 +9,7 @@ Failed to submit transfer 3!
 rtlsdr_read_async returned with -5
 ````
 This appears to be something weird with the osmosdr driver. Try decreasing the buffer size for each dongle in the source config. I have found the following to work: `"device": "rtl=31,buflen=65536”` where 31 is the serial number for the dongle and 65536 is the shorter buffer length. Make sure there is a comma, but no space in between the parameters.
+
+* The priority settings don't impact recording
+
+Set the priority for things you don't want to record to 999 in the talkgroup file
