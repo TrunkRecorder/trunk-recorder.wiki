@@ -12,4 +12,4 @@ This appears to be something weird with the osmosdr driver. Try decreasing the b
 
 * The priority settings don't impact recording
 
-Set the priority for things you don't want to record to 999 in the talkgroup file
+Set the priority for things you don't want to record to 999 in the talkgroup file. Also the RR download doesn't put a value in the hex row, so put something in there (can be anything - just not blank.)
