@@ -146,7 +146,6 @@ Much like the example above, this just covers multiple P25 systems from a single
         "talkgroupsFile": "SystemOneTalkgroups.csv",
         "shortName": "SystemOne",
         "callLog": "true",
-        "audioArchive": "true",
         "recordUnknown": "true"
     },{
         "control_channels": [852112500],
@@ -154,7 +153,6 @@ Much like the example above, this just covers multiple P25 systems from a single
         "talkgroupsFile": "SystemTwoTalkgroups.csv",
         "shortName": "SystemTwo",
         "callLog": "true",
-        "audioArchive": "true",
         "recordUnknown": "true"
     },{
         "control_channels": [856662500],
@@ -162,7 +160,6 @@ Much like the example above, this just covers multiple P25 systems from a single
         "talkgroupsFile": "SystemThreeTalkgroups.csv",
         "shortName": "SystemThree",
         "callLog": "true",
-        "audioArchive": "true",
         "recordUnknown": "true"
     }],
 	"captureDir": "/root/trunk-build/audio_files",
