@@ -1,5 +1,16 @@
 Below is a listing of various config.json examples. Each example will have a quick synopsis to what it is configured for. No single configuration below will match what you may need/desire for the system(s) that you wish to monitor!
 
+# General Notes for Digital vs Analog in your config
+
+## Digital
+
+* The `squelch` option should be left at 0 or _removed entirely_ from the sources config. Digital systems do not utilize squelch.
+* Each RTL-SDR device should not exceed a `rate` (sample rate) more than `2400000`. Any more and you may cause overloading of the RTL-SDR.
+
+## Analog
+
+* To be completed.
+
 # SDR Array
 This config defines numerous RTL-SDR's to monitor a system with a large swath of spectrum. The RTL-SDR's are configured at 2.4MHz, or 2400000. Both sides from center frequency are 1.2MHz. To get the 'step-up' or 'step-down' center frequency for the next RTL-SDR, just take your lowest frequency on the system, and add the RTL-SDR's total frequency (2.4) to the center of the previous RTL-SDR. The lazy way of doing this is by taking the center `851000000` then adding the rate `2400000` to the center: `851000000+2400000 = 853400000`. You can see this in the SDR array below. 
 
@@ -88,7 +99,7 @@ The HackRF config is likely to be interchangeable to other large-spectrum-coveri
 
 With the HackRF, and likely with others such as LimeSDR, the rate can be anywhere from 1MSPS to 20MSPS (Maximum on HackRF) or even 61MSPS (on the LimeSDR) - yes, that's 61MHz of spectrum!
 
-In the example below, the HackRF is running with a center frequency of 855.000MHz, covering 5MHz of spectrum to the left of center, and 5MHz to the right of center - for a total of 10MHz. The HackRF natively has a very low SNR, so we need to use `ifGain` and `bbGain` and bump up the signals. This is a balancing act, and varies per system power emitted vs your distance from the site. Normal `gain` does not function with a HackRF as seen on SDR# and GQRX. 
+In the example below, the HackRF is running with a center frequency of 855.000MHz, covering 5MHz of spectrum to the left of center, and 5MHz to the right of center - for a total of 10MHz. The HackRF natively has a very low SNR, so we need to use `ifGain` and `bbGain` and bump up the signals. This is a balancing act and varies per system power emitted vs your distance from the site. Normal `gain` does not function with a HackRF as seen on SDR# and GQRX. 
 
 ```json
 {
