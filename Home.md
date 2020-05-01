@@ -4,12 +4,8 @@
 * [[SDRs]]
 
 ## Installing
-* [Install via Docker](https://github.com/robotastic/trunk-recorder/wiki/Install-on:-Docker)
-* [Install on Arch Linux](https://github.com/robotastic/trunk-recorder/wiki/Install-on:-Arch-Linux)
-* [Install on Ubuntu or Debian](https://github.com/robotastic/trunk-recorder/wiki/Install-on:-Ubuntu-&-Debian)
-* [Install on MacOS](https://github.com/robotastic/trunk-recorder/wiki/Install-on:-macOS)
-* [Install on a RaspberryPi](https://github.com/robotastic/trunk-recorder/wiki/Install-on:-Raspberry-Pi)
-* [[MinimalInstall]] using a Ubuntu MinimalCD
+* [Various platforms that Trunk Recorder can be installed to](Installation).
+* [[MinimalInstall]] using a Ubuntu Minimal CD.
 
 ## Building
 * [Compiling/Building Trunk-Recorder](Building-Trunk-Recorder)
