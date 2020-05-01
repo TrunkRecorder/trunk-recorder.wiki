@@ -1,4 +1,4 @@
-Each segment below depicts certain platform installation steps for Trunk Recorder. Once you have completed the installation steps for your platform, continue to [[Building-Trunk-Recorder]].
+Each segment below depicts certain platform installation steps for Trunk Recorder. Once you have completed the installation steps for your platform, continue to the [Building Trunk Recorder](Building-Trunk-Recorder) wiki page.
 
 * [Ubuntu / Debian](#ubuntu--debian)
 * [Arch Linux](#arch-linux)
