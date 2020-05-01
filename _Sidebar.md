@@ -3,9 +3,10 @@
 
 ***
 
-1. Package Requirements
-2. Installation of Trunk Recorder
-3. Configuring hardware and system(s)
+1. [Package Requirements](Installation)
+2. [Building Trunk Recorder](Building-Trunk-Recorder)
+3. [Trunk Recorder Configuration](Configuring-a-System)
+4. [Running Trunk Recorder](Running-Trunk-Recorder)
 
 ***
 
