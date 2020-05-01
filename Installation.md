@@ -6,6 +6,8 @@ Each segment below depicts certain platform installation steps for Trunk Recorde
 * [Raspberry Pi](#raspberry-pi)
 * [Docker](#docker)
 
+**PLEASE NOTE:** Some packages currently listed in various installation steps below are outdated. Sometimes the package manager will be able to passively recommend the proper package, and other times, it will throw an error and halt install. Let us know on the Gitter.im chat so we can fix it, or edit the wiki directly.
+
 
 ***
 
