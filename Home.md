@@ -4,12 +4,12 @@
 * [[SDRs]]
 
 ## Installing
-* [[Docker-Install]]
-* [[Arch-Linux]]
-* [[Ubuntu]]
+* [Install via Docker](Docker-Install)
+* [Install on Archi Linux](Arch-Linux)
+* [Install on Debian or Ubuntu](Ubuntu-&-Debian)
+* [Install on MacOS](macOS)
+* [Install on a RaspberryPi](Raspberry-Pi-Buster-Install)
 * [[MinimalInstall]] using a Ubuntu MinimalCD
-* [[macOS]]
-* [[Raspberry-Pi-Buster-Install]]
 
 ## Building
 * [Compiling/Building Trunk-Recorder](Building-Trunk-Recorder)
@@ -22,7 +22,7 @@
 * [[Uploading-to-OpenMHz]] _Optional_
 
 ## Playback & Sharing
-By default, Trunk Recorder records and dumps recorded audio files into a directory (along with a JSON file if configured to do so). Here are a couple of options to make it easier to browse through recordings and share them on the Internet.
+By default, Trunk Recorder records and dumps recorded audio files into a directory of your choosing (along with a JSON file if configured to do so). Here are a couple of options to make it easier to browse through recordings (and share them on the Internet).
 
 * [OpenMHz](https://openmhz.com/), @robotastic's free hosted platform for sharing recordings.
 * [Trunk Player](https://github.com/ScanOC/trunk-player) - A great Python-based server. Requires knowledge of Python and nginx.
