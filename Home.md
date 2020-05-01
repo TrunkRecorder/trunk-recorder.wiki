@@ -5,7 +5,7 @@
 
 ## Installing
 * [Install via Docker](Docker-Install)
-* [Install on Archi Linux](Arch-Linux)
+* [Install on Arch Linux](Install-on:-Arch-Linux)
 * [Install on Debian or Ubuntu](Ubuntu-&-Debian)
 * [Install on MacOS](macOS)
 * [Install on a RaspberryPi](Raspberry-Pi-Buster-Install)
