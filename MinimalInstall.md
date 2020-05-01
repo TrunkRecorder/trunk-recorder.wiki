@@ -1,49 +1,33 @@
-These are the steps I used to do a minimal install of GNURadio and Trunk Recorder without a GUI/Desktop environment or support for SDRs besides RTLs.  Please edit this if you can improve it or have suggestions.
+These are the steps used to do a minimal install of GNURadio and Trunk Recorder without a GUI/Desktop environment, or support for SDRs besides RTLs.
 
 1. Install a Minimal version of Ubuntu from here: https://help.ubuntu.com/community/Installation/MinimalCD (I picked Ubuntu 17.04 "Zesty Zapus", it may be better to use a LTS version instead)
-
-1. When the system gets done booting after installation, press Ctrl+Alt+F2 to get to a text shell as it will leave you in the shell where (I'm guessing) the Desktop goes.
-
-1. sudo apt-get update
-
-1. sudo apt install python-pip
-
-1. cd /usr/local (I had problems using the PyBOMBS prefix feature and putting stuff somewhere else before)
-
-1. sudo chmod -R o+w /usr/local
-
-1. sudo -H pip install PyBOMBS
-
-1. pybombs auto-config
-
-1. sudo apt install python-apt
-
-1. pybombs recipes add-defaults
-
-1. nano ~/.pybombs/recipes/gr-recipes/gnuradio.lwr
+2. When the system gets done booting after installation, press Ctrl+Alt+F2 to get to a text shell as it will leave you in the shell where (I'm guessing) the Desktop goes.
+3. sudo apt-get update
+4. sudo apt install python-pip
+5. cd /usr/local (I had problems using the PyBOMBS prefix feature and putting stuff somewhere else before)
+6. sudo chmod -R o+w /usr/local
+7. sudo -H pip install PyBOMBS
+8. pybombs auto-config
+9. sudo apt install python-apt
+10. pybombs recipes add-defaults
+11. nano ~/.pybombs/recipes/gr-recipes/gnuradio.lwr
 
     -under depends comment out: uhd, wxpython, pygtk, pycairo, pyqt4, qwt5, pyqwt5, apache-thrift
 
     -Also removed "-DENABLE_GR_AUDIO=ON -DENABLE_GR_BLOCKS=ON -DENABLE_GR_DIGITAL=ON -DENABLE_GR_FEC=ON -DENABLE_GR_FFT=ON -DENABLE_GR_FILTER=ON -DENABLE_GR_QTGUI=ON -DENABLE_GR_UHD=ON -DENABLE_PYTHON=ON -DENABLE_VOLK=ON -DENABLE_GRC=ON" from config_opt as it wasn't there the last time I did this and I certainly don't want some of that stuff
 
-1. nano ~/.pybombs/recipes/gr-recipes/gr-osmosdr.lwr
+12. nano ~/.pybombs/recipes/gr-recipes/gr-osmosdr.lwr
 -under depends comment out: uhd, hackrf, bladerf, airspy (and soapysdr?)
-
-1. sudo pybombs prefix init /usr/local
-
-1. sudo chmod -R o+w /usr/local
-
-1. source ./setup_env.sh
-
-1. pybombs install gnuradio
-
-1. nano /usr/local/src/libosmo-dsp/configure
+13. sudo pybombs prefix init /usr/local
+14. sudo chmod -R o+w /usr/local
+15. source ./setup_env.sh
+16. pybombs install gnuradio
+17. nano /usr/local/src/libosmo-dsp/configure
 
     -comment out line 12086 "PKG_CHECK_MODULES(FFTW3F, fftw3f >= 3.2.0)", installing pkg-config may solve this issue
 
-1. pybombs install gr-osmosdr
-
-1. sudo nano /etc/modprobe.d/blacklist.conf
+18. pybombs install gr-osmosdr
+19. sudo nano /etc/modprobe.d/blacklist.conf
 
     -add "blacklist dvb_usb_rtl28xxu"
 
