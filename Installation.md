@@ -1,10 +1,10 @@
 Each segment below depicts certain platform installation steps for Trunk Recorder. Once you have completed the installation steps for your platform, continue to [[Building-Trunk-Recorder]].
 
-* Ubuntu / Debian
-* Arch Linux
-* macOS
-* Raspberry Pi
-* Docker
+* [Ubuntu / Debian](#ubuntu--debian)
+* [Arch Linux](#arch-linux)
+* [macOS](#macos)
+* [Raspberry Pi](#raspberry-pi)
+* [Docker](#docker)
 
 
 ***
