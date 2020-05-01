@@ -48,7 +48,7 @@ sudo apt-get install git cmake make build-essential libboost-all-dev libusb-1.0-
 
 ### Install dependencies for Trunk Recorder
 ```bash
-sudo apt install ffmpeg libaacs0 libcppunit-dev libcppunit-1.14-0 libvo-aacenc0 libssl-dev openssl curl libcurl3-gnutls libcurl4
+sudo apt install ffmpeg libaacs0 libcppunit-dev libcppunit-1.14-0 libvo-aacenc0 libssl-dev openssl curl libcurl3-gnutls libcurl4 libcurl4-openssl-dev
 ```
 ***
 # Arch Linux
