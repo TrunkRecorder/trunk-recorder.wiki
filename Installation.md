@@ -14,6 +14,8 @@ Each segment below depicts certain platform installation steps for Trunk Recorde
 
 # Ubuntu 20 Series - WIP
 
+_**NOTE: There is currently a compiler error with gnuradio on Ubuntu 20 - until this is fixed, Trunk Recorder will fail to compile on this distribution. **_
+
 There are some package name changes for v20 compared to previous iterations of Ubuntu. The lines below should install all needed packages on v20. Unfortunately, even as precise as the versions are, there are numerous additional packages that will end up installed on Ubuntu 20 - which takes up around an additional 500-850mb of space.
 
 ```bash
