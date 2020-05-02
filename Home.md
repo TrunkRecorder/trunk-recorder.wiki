@@ -1,5 +1,7 @@
 # Trunk Recorder
 
+Welcome to the Trunk Recorder Wiki! Please use the sidebar for guided installation and FAQ's.
+
 ## Hardware
 * [[SDRs]]
 
