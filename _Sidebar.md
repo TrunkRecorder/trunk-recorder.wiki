@@ -1,5 +1,6 @@
 * [What is Trunk-Recorder?](https://github.com/robotastic/trunk-recorder/blob/master/README.md)
-* Roadmap / [Enhancements](https://github.com/robotastic/trunk-recorder/labels/enhancement)
+* Roadmap (TBD)
+* [Enhancements](https://github.com/robotastic/trunk-recorder/labels/enhancement)
 
 ***
 
