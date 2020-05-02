@@ -1,6 +1,7 @@
 Each segment below depicts certain platform installation steps for Trunk Recorder. Once you have completed the installation steps for your platform, continue to the [Building Trunk Recorder](Building-Trunk-Recorder) wiki page.
 
 * [Ubuntu / Debian](#ubuntu--debian)
+* [Ubuntu 20 Series](#ubuntu-20-series)
 * [Arch Linux](#arch-linux)
 * [macOS](#macos)
 * [Raspberry Pi](#raspberry-pi)
@@ -10,6 +11,25 @@ Each segment below depicts certain platform installation steps for Trunk Recorde
 
 
 ***
+
+# Ubuntu 20 Series - WIP
+
+There are some package name changes for v20 compared to previous iterations of Ubuntu. The lines below should install all needed packages on v20. Unfortunately, even as precise as the versions are, there are numerous additional packages that will end up installed on Ubuntu 20 - which takes up around an additional 500-850mb of space.
+
+```bash
+sudo apt install -y gr-osmosdr osmo-sdr libosmosdr0 libosmosdr-dev libuhd3.15.0 libuhd-dev gnuradio-dev libgnuradio-uhd3.8.1 libgnuradio-osmosdr0.2.0 
+```
+
+Additional packages, only if using HackRF:
+```bash
+sudo apt install -y hackrf libhackrf-dev libhackrf0
+```
+
+Additional packages for/and building Trunk Recorder (many listed below may have been installed by the first command above):
+```bash
+sudo apt install -y git gcc cpp cmake make build-essential libboost-all-dev libusb-1.0-0 libusb-dev fdkaac libfdk-aac-dev libfdk-aac1 libsox3 libsox-dev libsoxr0 sox ffmpeg libaacs0 libcppunit-dev libcppunit-1.15-0 libvo-aacenc0 libssl-dev openssl libssl-dev curl libcurl4 libcurl4-openssl-dev
+```
+
 
 # Ubuntu / Debian
 
