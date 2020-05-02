@@ -20,8 +20,8 @@
 ***
 
 * Listening Services
-  * OpenMHZ (API)
-  * Broadcastify (API)
-  * Trunk Player
-  * Rdio Scanner
+  * [OpenMHZ (API)](Uploading-to-OpenMHz)
+  * [Broadcastify (API)](https://forums.radioreference.com/threads/396793/)
+  * [Trunk Player](https://github.com/ScanOC/trunk-player)
+  * [Rdio Scanner](https://github.com/chuot/rdio-scanner)
   * audioplayer.php
