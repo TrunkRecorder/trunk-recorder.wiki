@@ -174,7 +174,7 @@ sudo apt -y install gnuradio gnuradio-dev gr-osmosdr libhackrf-dev libuhd-dev gi
 sudo apt-get install libcurl4-openssl-dev
 sudo apt-get install sox
 git clone --depth 1 https://github.com/mstorsjo/fdk-aac ~/fdk-aac
-git clone https://github.com/nu774/fdkaac ~/fdk-aac-cl-enc
+git clone https://github.com/nu774/fdkaac ~/fdk-aac-cli-enc
 git clone https://github.com/robotastic/trunk-recorder.git ~/trunk-recorder/
 
 ```
