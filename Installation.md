@@ -189,6 +189,7 @@ sudo make install
 
 cd ~/fdk-aac-cli-enc
 autoreconf -i
+./configure
 make
 sudo make install
 
