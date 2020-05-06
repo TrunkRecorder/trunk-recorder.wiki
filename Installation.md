@@ -171,23 +171,25 @@ This page assumes the following.
 sudo apt update
 sudo apt -y upgrade
 sudo apt -y install gnuradio gnuradio-dev gr-osmosdr libhackrf-dev libuhd-dev git cmake build-essential libboost-all-dev libusb-1.0-0.dev libcppunit-dev liblog4cpp5-dev libssl-dev autoconf automake libass-dev libfreetype6-dev libsdl2-dev libtheora-dev libtool libva-dev libvdpau-dev libvorbis-dev libxcb1-dev libxcb-shm0-dev libxcb-xfixes0-dev pkg-config texinfo zlib1g-dev
-git clone https://github.com/mstorsjo/fdk-aac ~/ffmpeg_sources/fdk-aac/
-git clone https://github.com/FFmpeg/FFmpeg ~/ffmpeg_sources/ffmpeg/
+sudo apt-get install libcurl4-openssl-dev
+sudo apt-get install sox
+git clone --depth 1 https://github.com/mstorsjo/fdk-aac ~/fdk-aac
+git clone https://github.com/nu774/fdkaac ~/fdk-aac-cl-enc
 git clone https://github.com/robotastic/trunk-recorder.git ~/trunk-recorder/
 
 ```
 ## Build
 (It takes about an hour and a half to do this with a Class 10 SD Card.)
 ```
-cd ~/ffmpeg_sources/fdk-aac
+cd ~fdk-aac
 autoreconf -fiv
-./configure --prefix="$HOME/ffmpeg_build" --disable-shared
-make -j `nproc`
-make install
+./configure
+make -j$(nproc)
+sudo make install
 
-cd ~/ffmpeg_sources/ffmpeg
-PATH="$HOME/bin:$PATH" PKG_CONFIG_PATH="$HOME/ffmpeg_build/lib/pkgconfig" ./configure --pkg-config-flags="--static" --bindir="$HOME/bin" --enable-gpl --enable-libass --enable-libfdk-aac --enable-nonfree
-PATH="$HOME/bin:$PATH" make -j `nproc`
+cd ~/fdk-aac-cli-enc
+autoreconf -i
+make
 sudo make install
 
 cd ~/trunk-recorder
