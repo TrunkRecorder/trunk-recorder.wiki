@@ -1,1 +1,1 @@
-This page has moved to the [Wiki Installation](Installation#ubuntu--debian) or [Wiki Installation Ubuntu 20 Series](Installation#ubuntu-20-series)
+This page has moved to the [Wiki Installation Ubuntu](Installation#ubuntu--debian) or [Wiki Installation Ubuntu 20 Series](Installation#ubuntu-20-series)
