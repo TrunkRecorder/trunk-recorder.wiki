@@ -1,0 +1,1 @@
+This page has moved to the [Wiki Installation Arch Linux](Installation#arch-linux)
