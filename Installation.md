@@ -5,6 +5,7 @@ Each segment below depicts certain platform installation steps for Trunk Recorde
 * [Arch Linux](#arch-linux)
 * [macOS](#macos)
 * [Raspberry Pi](#raspberry-pi)
+* [Raspberry Pi 3B+ or newer - 64bit](#raspberry-pi-64)
 * [Docker](#docker)
 
 **PLEASE NOTE:** Some packages currently listed in various installation steps below are outdated. Sometimes the package manager will be able to passively recommend the proper package, and other times, it will throw an error and halt install. Let us know on the Gitter.im chat so we can fix it, or edit the wiki directly.
@@ -212,7 +213,62 @@ Run the command `volk_profile` to ensure that [VOLK (Vector-Optimized Library of
 ## Run
 `./recorder`
 
+***
+# Raspberry PI 64
 
+## Prerequisites
+This page assumes the following.
+  - You are using a Raspberry Pi 3B+ or 4, anything else probably can't keep up.
+  - You have just downloaded the latest working version (18.0.4) of [Ubuntu for ARM64](http://cdimage.ubuntu.com/releases/bionic/release/ubuntu-18.04.4-preinstalled-server-arm64+raspi3.img.xz).
+    - More details of this image are available on the [Ubuntu Raspberry Pi Wiki](https://wiki.ubuntu.com/ARM/RaspberryPi).
+  - You have the image unzipped using a tooll like [Winzip](https://www.winzip.com/landing/download-winzip-v1.html).
+  - You have already installed it on the SD Card with something like [etcher](https://etcher.io/).
+  - You have access to SSH
+    - Default username and password are ubuntu/ubuntu
+
+SSH into the Pi with `ssh ubuntu@ip.address.of.pi` and change the default password. Store this password as you won't have access to it later.
+
+### These instructions should work with Ubuntu 18.0.4 installed on the Pi.
+
+For Ubuntu 18.0.04, install the bionic universe repository
+```bash
+sudo add-apt-repository "deb http://archive.ubuntu.com/ubuntu bionic universe"
+```
+Then run an apt update to pull in the new repo: `sudo apt-get update`
+
+
+### Install GNU Radio and other associated packages...
+
+GNU Radio may be installed by manually compiling from source, [the PyBOMBS](https://github.com/gnuradio/pybombs) GNU Radio install management system, or using APT to install from the APT package repository.
+
+Using the Ubuntu package repository and the APT package manager is the currently preferred method for [installing GNU Radio](http://gnuradio.org/redmine/projects/gnuradio/wiki/InstallingGR): 
+ 
+```bash
+sudo apt-get install gnuradio gnuradio-dev libuhd-dev libgnuradio-uhd3.7.13
+```
+
+For all SDR based devices...
+```bash
+sudo apt install gr-osmosdr libosmosdr0
+```
+
+If using HackRF or one of its derivatives...
+```bash
+sudo apt install hackrf libhackrf0 libhackrf-dev
+```
+
+### Install tools to compile Trunk Recorder
+```bash
+sudo apt-get install git cmake make build-essential libboost-all-dev libusb-1.0-0.dev 
+```
+
+### Install dependencies for Trunk Recorder
+```bash
+sudo apt install libaacs0 libcppunit-dev libcppunit-1.14-0 libvo-aacenc0 libssl-dev openssl curl libcurl3-gnutls libcurl4 libcurl4-openssl-dev fdkaac sox
+```
+### Continue to the [Building Trunk Recorder](Building-Trunk-Recorder) wiki page.
+
+***
 # Docker
 If you are not going to be modifying the source code, a docker based install is the easiest way to get started. I have uploaded a pre-built trunk-recorder docker image to DockerHub. It has gnuradio and FFMPEG built into it, so it should be ready to go.
 
