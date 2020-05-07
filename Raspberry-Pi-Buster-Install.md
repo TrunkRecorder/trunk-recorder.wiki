@@ -1,0 +1,1 @@
+This page has moved to the [Wiki Installation Raspberry Pi Buster 32 Bit](Installation#raspberry-pi) or for 64 Bit (TDMA Decode) [Wiki Installation Raspberry Pi Buster 32 Bit](Installation#raspberry-pi-64)
