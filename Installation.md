@@ -182,7 +182,7 @@ git clone https://github.com/robotastic/trunk-recorder.git ~/trunk-recorder/
 ## Build
 (It takes about an hour and a half to do this with a Class 10 SD Card.)
 ```
-cd ~fdk-aac
+cd ~/fdk-aac
 autoreconf -fiv
 ./configure
 make -j$(nproc)
