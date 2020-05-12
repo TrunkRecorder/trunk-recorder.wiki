@@ -244,7 +244,7 @@ Once Aptitude is installed, any command you issue with aptitude will need confir
 ```
 Enter 'n' and press enter. You will then be prompted to downgrade existing packages for the dependencies to be installed. Once the downgrade option is presented:
 ```
-    Keep the following packages at their current version:
+    Accept this solution? [Y/n/q/?]
 ```
 Enter 'y' and press enter. You will then be prompted to proceed with installation.
 
