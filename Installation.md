@@ -234,6 +234,10 @@ sudo add-apt-repository "deb http://archive.ubuntu.com/ubuntu bionic universe"
 ```
 Then run an apt update to pull in the new repo: `sudo apt-get update`
 
+Some packages are no longer installable from the bionic repository using the 18.0.4 image. You will need to install aptitude to continue.
+```
+sudo apt-get install aptitude
+```
 
 ### Install GNU Radio and other associated packages...
 
@@ -242,27 +246,28 @@ GNU Radio may be installed by manually compiling from source, [the PyBOMBS](http
 Using the Ubuntu package repository and the APT package manager is the currently preferred method for [installing GNU Radio](http://gnuradio.org/redmine/projects/gnuradio/wiki/InstallingGR): 
  
 ```bash
-sudo apt-get install gnuradio gnuradio-dev libuhd-dev libgnuradio-uhd3.7.13
+sudo aptitude install gnuradio gnuradio-dev libuhd-dev libgnuradio-uhd3.7.11
 ```
 
 For all SDR based devices...
 ```bash
-sudo apt install gr-osmosdr libosmosdr0
+sudo aptitude install gr-osmosdr libosmosdr0
 ```
 
 If using HackRF or one of its derivatives...
 ```bash
-sudo apt install hackrf libhackrf0 libhackrf-dev
+sudo aptitude install hackrf libhackrf0 libhackrf-dev
 ```
 
 ### Install tools to compile Trunk Recorder
 ```bash
-sudo apt-get install git cmake make build-essential libboost-all-dev libusb-1.0-0.dev 
+sudo apt-get install libusb-1.0-0.dev 
+sudo aptitude install git cmake make build-essential libboost-all-dev
 ```
 
 ### Install dependencies for Trunk Recorder
 ```bash
-sudo apt install libaacs0 libcppunit-dev libcppunit-1.14-0 libvo-aacenc0 libssl-dev openssl curl libcurl3-gnutls libcurl4 libcurl4-openssl-dev fdkaac sox
+sudo aptitude install libaacs0 libcppunit-dev libcppunit-1.14-0 libvo-aacenc0 libssl-dev openssl curl libcurl3-gnutls libcurl4 libcurl4-openssl-dev fdkaac sox
 ```
 ### Continue to the [Building Trunk Recorder](Building-Trunk-Recorder) wiki page.
 
