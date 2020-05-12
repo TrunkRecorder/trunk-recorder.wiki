@@ -238,6 +238,15 @@ Some packages are no longer installable from the bionic repository using the 18.
 ```
 sudo apt-get install aptitude
 ```
+Once Aptitude is installed, any command you issue with aptitude will need confirmation to downgrade the packages. If you see this prompt after issuing `the aptitude install` command:
+```
+    Accept this solution? [Y/n/q/?]
+```
+Enter 'n' and press enter. You will then be prompted to downgrade existing packages for the dependencies to be installed. Once the downgrade option is presented:
+```
+    Keep the following packages at their current version:
+```
+Enter 'y' and press enter. You will then be prompted to proceed with installation.
 
 ### Install GNU Radio and other associated packages...
 
