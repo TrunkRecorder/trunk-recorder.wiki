@@ -51,7 +51,7 @@ GNU Radio may be installed by manually compiling from source, [the PyBOMBS](http
 Using the Ubuntu package repository and the APT package manager is the currently preferred method for [installing GNU Radio](http://gnuradio.org/redmine/projects/gnuradio/wiki/InstallingGR): 
  
 ```bash
-sudo apt-get install gnuradio gnuradio-dev libuhd-dev libgnuradio-uhd3.7.13
+sudo apt-get install gnuradio gnuradio-dev libuhd-dev libgnuradio-uhd3.7.11
 ```
 
 For all SDR based devices...
