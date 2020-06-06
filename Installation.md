@@ -49,9 +49,14 @@ Then run an apt update to pull in the new repo: `sudo apt-get update`
 GNU Radio may be installed by manually compiling from source, [the PyBOMBS](https://github.com/gnuradio/pybombs) GNU Radio install management system, or using APT to install from the APT package repository.
 
 Using the Ubuntu package repository and the APT package manager is the currently preferred method for [installing GNU Radio](http://gnuradio.org/redmine/projects/gnuradio/wiki/InstallingGR): 
- 
+
+Ubuntu 
 ```bash
 sudo apt-get install gnuradio gnuradio-dev libuhd-dev libgnuradio-uhd3.7.11
+```
+Debian 
+```bash
+sudo apt-get install gnuradio gnuradio-dev libuhd-dev libgnuradio-uhd3.7.13
 ```
 
 For all SDR based devices...
