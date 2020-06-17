@@ -1,4 +1,6 @@
-Make sure you have installed the required prerequisites for your platform. You can find details on the [[Installation]] wiki page. No separate building or installation is required if you are using the [docker install](https://github.com/robotastic/trunk-recorder/wiki/Docker-Install). 
+**You don't need to follow these steps if you installed via [Docker](https://github.com/robotastic/trunk-recorder/wiki/Installation#docker).** You should proceed to [Running Trunk Recorder](https://github.com/robotastic/trunk-recorder/wiki/Running-Trunk-Recorder)
+
+Make sure you have installed the required prerequisites for your platform. You can find details on the [[Installation]] wiki page.
 
 In order to keep your copy of the Trunk Recorder source code free of build artifacts created by the build process, it is suggested to create a separate "out-of-tree" build directory. We will use `trunk-build` as our build directory.
 
