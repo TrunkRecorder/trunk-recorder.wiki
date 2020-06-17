@@ -1,17 +1,58 @@
 Each segment below depicts certain platform installation steps for Trunk Recorder. Once you have completed the installation steps for your platform, continue to the [Building Trunk Recorder](Building-Trunk-Recorder) wiki page.
 
+Recommended installation methods:
+
+* [Docker](#docker)
+
+Other installation methods:
 * [Ubuntu / Debian](#ubuntu--debian)
-* [Ubuntu 20 Series](#ubuntu-20-series)
+  * [Ubuntu 20 Series](#ubuntu-20-series)
 * [Arch Linux](#arch-linux)
 * [macOS](#macos)
 * [Raspberry Pi](#raspberry-pi)
 * [Raspberry Pi 3B+ or newer - 64bit](#raspberry-pi-64)
-* [Docker](#docker)
 
 **PLEASE NOTE:** Some packages currently listed in various installation steps below are outdated. Sometimes the package manager will be able to passively recommend the proper package, and other times, it will throw an error and halt install. Let us know on the Gitter.im chat so we can fix it, or edit the wiki directly.
 
-
 ***
+
+# Docker
+If you are not going to be modifying the source code, **a [Docker](https://www.docker.com/) based install is the easiest way to get started.** Images are published frequently to  [Docker Hub](https://hub.docker.com/r/robotastic/trunk-recorder). The images have GNURadio 3.8 and all other required dependencies built into it, so it should be ready to go and be a much faster solution than compiling. Images have been built for amd64 and most popular flavors of ARM.
+
+To get started, just run:
+
+```bash
+docker run -it \
+  -v /home/pi/trunk-recorder/media:/app/media \
+  -v /home/pi/trunk-recorder/config:/app/config \
+  -v /home/pi/trunk-recorder/my_talkgroup.csv:/app/my_talkgroup.csv \
+  --device /dev/bus/usb robotastic/trunk-recorder:latest
+```
+
+To use it as part of a [Docker Compose](https://docs.docker.com/compose/):
+
+```yaml
+version: '3'
+services:
+  recorder:
+    image: robotastic/trunk-recorder:latest
+    container_name: trunk-recorder
+    restart: always
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    volumes:
+      - ./media:/app/media
+      - ./config:/app/config
+      - ./ebrcs.csv:/app/ebrcs.csv
+```
+
+## Events that create new images
+
+Currently, Docker image builds are triggered by the following events:
+
+* After every push to the `master` branch the `edge` tag is built and pushed to Docker Hub.
+* Every day at 10 AM UTC the `nightly` tag is built and pushed to Docker Hub.
+* When a new [release](https://github.com/robotastic/trunk-recorder/releases) happens the `<version>` and `latest` tags are built and pushed to Docker Hub.
 
 # Ubuntu 20 Series - WIP
 
@@ -150,6 +191,8 @@ sudo port install ffmpeg +nonfree
 ***
 # Raspberry Pi
 
+**Unless you need to modify source code, you probably want to use [Docker](#docker) instead**. Gathering all dependencies and compiling trunk-recorder for Raspberry Pi takes a very long time (almost 3 hours!). Docker takes less than 10 minutes to get up and running.
+
 ## Prologue
   * `this` is a command issued to the bash prompt. These can be entered at the console or via an SSH session.
   * <kbd>this</kbd> is a command / combination from the keyboard.
@@ -235,6 +278,8 @@ Run the command `volk_profile` to ensure that [VOLK (Vector-Optimized Library of
 ***
 # Raspberry PI 64
 
+**Unless you need to modify source code, you probably want to use [Docker](#docker) instead**. Gathering all dependencies and compiling trunk-recorder for Raspberry Pi takes a very long time (almost 3 hours!). Docker takes less than 10 minutes to get up and running.
+
 ## Prerequisites
 This page assumes the following.
   - You are using a Raspberry Pi 3B+ or 4, anything else probably can't keep up.
@@ -302,7 +347,3 @@ sudo aptitude install libaacs0 libcppunit-dev libcppunit-1.14-0 libvo-aacenc0 li
 ### Continue to the [Building Trunk Recorder](Building-Trunk-Recorder) wiki page.
 
 ***
-# Docker
-If you are not going to be modifying the source code, a docker based install is the easiest way to get started. I have uploaded a pre-built trunk-recorder docker image to DockerHub. It has gnuradio and FFMPEG built into it, so it should be ready to go.
-
-I have created a docker-compose file to make things super easy: [https://github.com/robotastic/trunk-recorder-docker](https://github.com/robotastic/trunk-recorder-docker)
