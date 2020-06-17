@@ -43,7 +43,7 @@ services:
     volumes:
       - ./media:/app/media
       - ./config:/app/config
-      - ./ebrcs.csv:/app/ebrcs.csv
+      - ./my_talkgroup.csv:/app/my_talkgroup.csv
 ```
 
 ## Events that create new images
