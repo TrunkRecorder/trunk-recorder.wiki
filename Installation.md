@@ -29,7 +29,7 @@ docker run -it \
   --device /dev/bus/usb robotastic/trunk-recorder:latest
 ```
 
-To use it as part of a [Docker Compose](https://docs.docker.com/compose/):
+To use it as part of a [Docker Compose](https://docs.docker.com/compose/) file:
 
 ```yaml
 version: '3'
