@@ -93,11 +93,11 @@ Using the Ubuntu package repository and the APT package manager is the currently
 
 Ubuntu 
 ```bash
-sudo apt-get install gnuradio gnuradio-dev libuhd-dev libgnuradio-uhd3.7.11
+sudo apt install gnuradio gnuradio-dev libuhd-dev libgnuradio-uhd3.7.11
 ```
 Debian 
 ```bash
-sudo apt-get install gnuradio gnuradio-dev libuhd-dev libgnuradio-uhd3.7.13
+sudo apt install gnuradio gnuradio-dev libuhd-dev libgnuradio-uhd3.7.13
 ```
 
 For all SDR based devices...
@@ -112,7 +112,7 @@ sudo apt install hackrf libhackrf0 libhackrf-dev
 
 ### Install tools to compile Trunk Recorder
 ```bash
-sudo apt-get install git cmake make build-essential libboost-all-dev libusb-1.0-0.dev 
+sudo apt install git cmake make build-essential libboost-all-dev libusb-1.0-0.dev 
 ```
 
 ### Install dependencies for Trunk Recorder
