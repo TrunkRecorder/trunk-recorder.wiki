@@ -149,9 +149,9 @@ See [the Brew homepage](https://brew.sh) for more information.
 ```
 
 ### Install GNURadio and other dependencies
-Install GNURadio, the OsmoSDR package for GNURadio, CMake, cppunit, and openssl through Homebrew:
+Install GNURadio, the OsmoSDR package for GNURadio, CMake, pkgconfig, cppunit, and openssl through Homebrew:
 ```bash
-brew install gnuradio uhd gr-osmosdr cmake cppunit openssl ffmpeg
+brew install gnuradio uhd gr-osmosdr cmake pkgconfig cppunit openssl ffmpeg
 ```
 Note that you will need to provide the flag `-DOPENSSL_ROOT_DIR=/usr/local/opt/openssl` to the invocation of `cmake` in the [Build Instructions](https://github.com/robotastic/trunk-recorder/wiki/Building-Trunk-Recorder) or you will receive an error from CMake about not finding libssl or a linking error from `make` about not having a library for `-lssl`:
 ```bash
