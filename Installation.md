@@ -24,7 +24,7 @@ To get started, just run:
 ```bash
 docker run -it \
   -v /home/pi/trunk-recorder/media:/app/media \
-  -v /home/pi/trunk-recorder/config:/app/config \
+  -v /home/pi/trunk-recorder:/app/config \
   -v /home/pi/trunk-recorder/my_talkgroup.csv:/app/my_talkgroup.csv \
   --device /dev/bus/usb robotastic/trunk-recorder:latest
 ```
@@ -42,7 +42,7 @@ services:
       - /dev/bus/usb:/dev/bus/usb
     volumes:
       - ./media:/app/media
-      - ./config:/app/config
+      - ./config:/app
       - ./my_talkgroup.csv:/app/my_talkgroup.csv
 ```
 
