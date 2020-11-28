@@ -72,3 +72,64 @@ Here is an example of source section for the HackRF I was tuning:
 ]
 ````
 
+Here is an example of config file for the RTL_SDR system conventionalP25 (11/28/2020):
+````json
+{
+    "ver": 2,
+    "sources": [{
+        "center": 155130000.0,
+        "rate": 1024000.0,
+        "gain": 15,
+	"mixGain": 10,
+        "lnaGain": 15,
+        "antenna": "RX2",
+	"digitalLevels": 3,
+        "digitalRecorders": 4,
+        "driver": "osmosdr",
+        "device": "rtl=00000200,buflen=65536"
+    }],
+    "systems": [{
+	"shortName": "piercecty",
+        "modulation": "fsk4",
+        "squelch": -45.0,
+	"broadcastifyApiKey": "KEY HERE",
+	"broadcastifySystemId": "ID HERE",
+	"audioArchive": "false",
+        "channels": [155130000],
+	"delayCreateOutput": true,
+        "type": "conventionalP25"
+	}],
+	"broadcastifyCallsServer": "https://api.broadcastify.com/call-upload",
+	"controlWarnRate": "10",
+	"callTimeout": "1"
+}
+````
+
+Here is an example of config file for the RTL_SDR system P25 (11/28/2020):
+````json
+{
+    	"ver": 2,
+	"sources": [{
+		"center": 139900000.0,
+		"rate": 2048000,
+		"ppm": 0.0,
+		"gain": 30.0,
+		"digitalLevels": 5,
+		"digitalRecorders": 5,
+		"driver": "osmosdr",
+		"device": "rtl=00000300,buflen=65536"
+	}],
+	"systems": [{
+		"control_channels": [139012500, 139737500, 139612500, 138052500, 141512500],
+		"type": "p25",
+		"shortName": "PCTY",
+		"broadcastifyApiKey": "KEY HERE",
+		"broadcastifySystemId": "ID HERE",
+		"audioArchive": "false",
+		"modulation": "fsk4"
+	}],
+	"broadcastifyCallsServer": "https://api.broadcastify.com/call-upload",
+	"controlWarnRate": "10",
+	"callTimeout": "3"
+}
+````
