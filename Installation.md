@@ -242,7 +242,7 @@ git clone https://github.com/robotastic/trunk-recorder.git ~/trunk-recorder/
 
 ```
 ## Build
-(It takes about an hour and a half to do this with a Class 10 SD Card.)
+(It takes about an hour and a half to do this with a Class 10 SD Card. But 20 minutes with a RPI4)
 ```
 cd ~/fdk-aac
 autoreconf -fiv
