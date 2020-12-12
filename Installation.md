@@ -185,7 +185,25 @@ sudo port install cmake boost uhd libusb cppunit
 #### Install tools for OpenMHz
 If you are interested in uploading recordings to OpenMHz, install FDK-AAC and Sox  to convert the Wav files to M4a.
 ```bash
-sudo port install libfdk-aac sox
+sudo port install sox
+```
+
+Download and make (libfdk-aac)[https://github.com/mstorsjo/fdk-aac].
+```bash
+1) extract the source, and cd to the source directory
+2) autoreconf -i
+3) ./configure
+4) make
+5) sudo make install
+```
+
+Download and make the command line (**fdkaac** program)[https://github.com/nu774/fdkaac].
+```bash
+1) extract the source, and cd to the source directory
+2) autoreconf -i
+3) ./configure
+4) make
+5) sudo make install
 ```
 
 ***
