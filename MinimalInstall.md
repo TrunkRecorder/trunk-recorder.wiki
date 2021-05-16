@@ -3,12 +3,11 @@ These are the steps used to do a minimal install of GNURadio and Trunk Recorder 
 1. Install a Minimal version of Ubuntu from here: https://help.ubuntu.com/community/Installation/MinimalCD (I picked Ubuntu 17.04 "Zesty Zapus", it may be better to use a LTS version instead)
 2. When the system gets done booting after installation, press Ctrl+Alt+F2 to get to a text shell as it will leave you in the shell where (I'm guessing) the Desktop goes.
 3. sudo apt-get update
-4. sudo apt install python-pip
+4. sudo apt install python-pip python-apt
 5. cd /usr/local (I had problems using the PyBOMBS prefix feature and putting stuff somewhere else before)
 6. sudo chmod -R o+w /usr/local
 7. sudo -H pip install PyBOMBS
 8. pybombs auto-config
-9. sudo apt install python-apt
 10. pybombs recipes add-defaults
 11. nano ~/.pybombs/recipes/gr-recipes/gnuradio.lwr
 
