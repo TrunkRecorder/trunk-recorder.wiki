@@ -17,16 +17,17 @@ Other installation methods:
 ***
 
 # Docker
-If you are not going to be modifying the source code, **a [Docker](https://www.docker.com/) based install is the easiest way to get started.** Images are published frequently to  [Docker Hub](https://hub.docker.com/r/robotastic/trunk-recorder). The images have GNURadio 3.8 and all other required dependencies built into it, so it should be ready to go and be a much faster solution than compiling. Images have been built for amd64 and most popular flavors of ARM.
+If you are not going to be modifying the source code, **a [Docker](https://www.docker.com/) based install is the easiest way to get started.** Images are published frequently to  [Docker Hub](https://hub.docker.com/r/robotastic/trunk-recorder). The images have GNURadio 3.8 and all other required dependencies built into it, so it should be ready to go and be a much faster solution than compiling. Images have been built for amd64 (amd64 is used by all modern Intel and AMD CPUs) and most popular flavors of ARM.
 
-To get started, just run:
+To get started, create a directory and place your config.json file there and a talkgroup.csv file if you are using one. Update the command below with the path to that directory.
 
 ```bash
 docker run -it \
-  -v /home/pi/trunk-recorder/media:/app/media \
-  -v /home/pi/trunk-recorder:/app \
-  -v /home/pi/trunk-recorder/my_talkgroup.csv:/app/my_talkgroup.csv \
-  --device /dev/bus/usb robotastic/trunk-recorder:latest
+  --privileged \
+  -v /REPLACE/WITH/PATH/TO/DIR:/app \
+  -v /var/run/dbus:/var/run/dbus \
+  -v /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket \
+  robotastic/trunk-recorder:latest
 ```
 
 To use it as part of a [Docker Compose](https://docs.docker.com/compose/) file:
@@ -38,12 +39,11 @@ services:
     image: robotastic/trunk-recorder:latest
     container_name: trunk-recorder
     restart: always
-    devices:
-      - /dev/bus/usb:/dev/bus/usb
+    privileged: true
     volumes:
-      - ./media:/app/media
-      - ./config:/app
-      - ./my_talkgroup.csv:/app/my_talkgroup.csv
+      - /var/run/dbus:/var/run/dbus 
+      - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket 
+      - ./:/app
 ```
 
 ## Events that create new images
@@ -54,11 +54,9 @@ Currently, Docker image builds are triggered by the following events:
 * Every day at 10 AM UTC the `nightly` tag is built and pushed to Docker Hub.
 * When a new [release](https://github.com/robotastic/trunk-recorder/releases) happens the `<version>` and `latest` tags are built and pushed to Docker Hub.
 
-# Ubuntu 20 Series - WIP
+# Ubuntu 20 Series
 
-_ **NOTE: There is currently a compiler error with gnuradio on Ubuntu 20 - until this is fixed, Trunk Recorder will fail to compile on this distribution.** _
-
-There are some package name changes for v20 compared to previous iterations of Ubuntu. The lines below should install all needed packages on v20. Unfortunately, even as precise as the versions are, there are numerous additional packages that will end up installed on Ubuntu 20 - which takes up around an additional 500-850mb of space.
+There are some package name changes for v20 compared to previous iterations of Ubuntu. The lines below should install all needed packages on v20. 
 
 ```bash
 sudo apt install -y gr-osmosdr osmo-sdr libosmosdr0 libosmosdr-dev libuhd3.15.0 libuhd-dev gnuradio-dev libgnuradio-uhd3.8.1 libgnuradio-osmosdr0.2.0 
@@ -71,7 +69,7 @@ sudo apt install -y hackrf libhackrf-dev libhackrf0
 
 Additional packages for/and building Trunk Recorder (many listed below may have been installed by the first command above):
 ```bash
-sudo apt install -y git gcc cpp cmake make build-essential libboost-all-dev libusb-1.0-0 libusb-dev fdkaac libfdk-aac-dev libfdk-aac1 libsox3 libsox-dev libsoxr0 sox ffmpeg libaacs0 libcppunit-dev libcppunit-1.15-0 libvo-aacenc0 openssl libssl-dev curl libcurl4 libcurl4-openssl-dev
+sudo apt install -y git gcc cpp cmake make build-essential libboost-all-dev  libusb-dev fdkaac sox openssl libssl-dev curl libcurl4 libcurl4-openssl-dev
 ```
 
 
@@ -117,7 +115,7 @@ sudo apt install git cmake make build-essential libboost-all-dev libusb-1.0-0.de
 
 ### Install dependencies for Trunk Recorder
 ```bash
-sudo apt install ffmpeg libaacs0 libcppunit-dev libcppunit-1.14-0 libvo-aacenc0 libssl-dev openssl curl libcurl3-gnutls libcurl4 libcurl4-openssl-dev
+sudo apt install libaacs0 libcppunit-dev libcppunit-1.14-0 libssl-dev openssl curl fdkaac sox libcurl3-gnutls libcurl4 libcurl4-openssl-dev
 ```
 ***
 # Arch Linux
@@ -136,7 +134,7 @@ sudo pacman -S base-devel
 ```
 Install the packages required to build Trunk Recorder:
 ```bash
-sudo pacman -S cmake git boost gnuradio gnuradio-osmosdr libuhd cppunit
+sudo pacman -S cmake git boost gnuradio gnuradio-osmosdr libuhd
 ```
 ***
 # MacOS
