@@ -69,7 +69,7 @@ sudo apt install -y hackrf libhackrf-dev libhackrf0
 
 Additional packages for/and building Trunk Recorder (many listed below may have been installed by the first command above):
 ```bash
-sudo apt install -y git gcc cpp cmake make build-essential libboost-all-dev  libusb-dev fdkaac sox openssl libssl-dev curl libcurl4 libcurl4-openssl-dev
+sudo apt install -y git gcc cpp cmake make build-essential libboost-all-dev  libusb-dev fdkaac sox openssl libssl-dev curl libcurl4 libcurl4-openssl-dev pkg-config liborc-0.4-dev
 ```
 
 
