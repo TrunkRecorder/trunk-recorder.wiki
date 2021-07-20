@@ -272,6 +272,8 @@ autoreconf -i
 make
 sudo make install
 
+sudo ldconfig
+
 cd ~/trunk-recorder
 cmake .
 make -j `nproc`
