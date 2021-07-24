@@ -195,7 +195,7 @@ Download and make [libfdk-aac](https://github.com/mstorsjo/fdk-aac).
 5) sudo make install
 ```
 
-Download and make the command line (**fdkaac** program)[https://github.com/nu774/fdkaac].
+Download and make the command line [**fdkaac** program](https://github.com/nu774/fdkaac).
 ```bash
 1) extract the source, and cd to the source directory
 2) autoreconf -i
