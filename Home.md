@@ -6,7 +6,7 @@ Welcome to the Trunk Recorder Wiki! Please use the sidebar for guided installati
 * [[SDRs]]
 
 ## Installing
-* [Various platforms that Trunk Recorder can be installed to](Installation).
+* [How to install on different platforms](Installation).
 * [[MinimalInstall]] using a Ubuntu Minimal CD.
 
 ## Building
