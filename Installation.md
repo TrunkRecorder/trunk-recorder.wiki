@@ -167,6 +167,8 @@ If you have already installed MacPorts, make sure your ports tree is up to date:
 sudo port selfupdate
 ```
 
+*(7/24/21) Note: this has been tested and works on an M1 based Mac. Some dependencies for **gr-osmosdr** do not support ARM64 yet and can be removed by adding a -, eg: -docs*
+
 #### Install GNU Radio
 
 The preferred method for [installing GNU Radio](http://gnuradio.org/redmine/projects/gnuradio/wiki/InstallingGR) on macOS is: 
