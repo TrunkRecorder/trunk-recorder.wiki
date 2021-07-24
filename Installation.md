@@ -186,7 +186,7 @@ If you are interested in uploading recordings to OpenMHz, install FDK-AAC and So
 sudo port install sox
 ```
 
-Download and make (libfdk-aac)[https://github.com/mstorsjo/fdk-aac].
+Download and make [libfdk-aac](https://github.com/mstorsjo/fdk-aac).
 ```bash
 1) extract the source, and cd to the source directory
 2) autoreconf -i
