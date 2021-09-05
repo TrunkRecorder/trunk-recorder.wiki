@@ -21,7 +21,9 @@
 
 * Listening Services
   * [OpenMHZ (API)](Uploading-to-OpenMHz)
-  * [Broadcastify (API)](https://forums.radioreference.com/threads/405236/)-[Wiki](https://wiki.radioreference.com/index.php/Broadcastify-Calls-Trunk-Recorder)
+  * [Broadcastify Calls (API)](https://forums.radioreference.com/threads/405236/)-[Wiki](https://wiki.radioreference.com/index.php/Broadcastify-Calls-Trunk-Recorder)
+  * [Broadcastify Legacy via Liquidsoap](https://wiki.radioreference.com/index.php/Streaming_with_Trunk_Recorder_and_Liquidsoap)
+
   * [Trunk Player](https://github.com/ScanOC/trunk-player)
   * [Rdio Scanner](https://github.com/chuot/rdio-scanner)
   * [audioplayer.php](Using-audioplayer.php)
