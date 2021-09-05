@@ -23,7 +23,7 @@ To get started, create a directory and place your **config.json** file there and
 
 ```bash
 docker run -it \
-  --privileged \
+  --privileged --user "$(id -u):$(id -g)" \
   -v /REPLACE/WITH/PATH/TO/DIR:/app \
   -v /var/run/dbus:/var/run/dbus \
   -v /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket \
