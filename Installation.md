@@ -45,7 +45,7 @@ services:
       - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket 
       - ./:/app
 ```
-If you want to run a python script with the uploadScript setting, make your shebang #!/usr/bin/python2 or #!/usr/bin/python3 as #!/usr/bin/python is not present.
+If you want to run a python script for example with the uploadScript setting, make your shebang #!/usr/bin/python2 or #!/usr/bin/python3 as #!/usr/bin/python is not present.
 
 
 ## Events that create new images
