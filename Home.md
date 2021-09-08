@@ -18,7 +18,7 @@ Welcome to the Trunk Recorder Wiki! Please use the sidebar for guided installati
 ## Running
 * [Running Trunk-Recorder](Running-Trunk-Recorder)
 * [[Uploading-to-OpenMHz]] _Optional_
-* [https://github.com/robotastic/trunk-recorder/wiki/statusServer-web-sockets-python-example]statusServer web sockets python example
+* [statusServer web sockets python example](https://github.com/robotastic/trunk-recorder/wiki/statusServer-web-sockets-python-example)
 
 ## Playback & Sharing
 By default, Trunk Recorder records and dumps recorded audio files into a directory of your choosing (along with a JSON file if configured to do so). Here are a couple of options to make it easier to browse through recordings (and share them on the Internet).
