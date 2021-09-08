@@ -3,22 +3,23 @@ statusServer settings configures Trunk Recorder to send status messages regularl
 It uses the websockets protocol, and is in the following json format https://github.com/robotastic/trunk-recorder/blob/master/STATUS-JSON.md
 
 Here is a simple python script example that simple print the messages received from trunk recorder. From here you can do what ever you need with the data.
+```
+#!/usr/bin/env python3
 
-`#!/usr/bin/env python3`
+import asyncio
+import websockets
+import json
 
-`import asyncio`
-`import websockets`
-`import json`
+async def echo(websocket, path):
+    while True:
+        message = await websocket.recv()
+        print(message) #print every message, comment to filter
+        data = json.loads(message)
+        if data['type'] == 'recorder':#adjust as needed
+           #print(message)#uncomment to filter
 
-`async def echo(websocket, path):`
-    `while True:`
-        `message = await websocket.recv()`
-        `print(message) #print every message, comment to filter`
-        `data = json.loads(message)`
-        `if data['type'] == 'recorder':#adjust as needed`
-           `#print(message)#uncomment to filter`
+start_server = websockets.serve(echo, "192.168.1.3", 8000)
 
-`start_server = websockets.serve(echo, "192.168.1.3", 8000)`
-
-`asyncio.get_event_loop().run_until_complete(start_server)`
-`asyncio.get_event_loop().run_forever()`
+asyncio.get_event_loop().run_until_complete(start_server)
+asyncio.get_event_loop().run_forever()
+```
