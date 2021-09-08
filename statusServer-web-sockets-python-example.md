@@ -6,8 +6,7 @@ Here is a simple python script example that simple print the messages received f
 
 add to config:
 ```
-"statusServer":"ws://127.0.0.1:8000/",
-"broadcastSignals":true 
+"statusServer":"ws://127.0.0.1:8000/"
 ```
 
 run:
