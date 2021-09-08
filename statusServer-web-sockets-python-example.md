@@ -14,7 +14,9 @@ async def echo(websocket, path):
     while True:
         message = await websocket.recv()
         print(message) #print every message, comment to filter
+
         data = json.loads(message)
+
         #if data['type'] == 'recorder':#uncomment to filter, adjust as needed
            #print(message)#uncomment to filter
 
