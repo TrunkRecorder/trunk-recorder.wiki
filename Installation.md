@@ -55,7 +55,7 @@ Also note that if you are using uploadScript to connect to for example liquidsoa
 
 Once you have gotten your config and testing done you can set docker to run trunk recorder in the background at boot by replacing "-it" with "-d --restart always" and running that once, this will start the image in the background (-d) and start automatically and on failure. 
 
-To view running containers (images started with run) and see their name/id "docker container list", to view image parameters "docker inspect [name/id]", to view logging inside container "docker logs [name/id]" (or logs --follow to tail/watch).
+To view running containers (images started with run) and see their name/id "docker container list", to view image parameters "docker inspect [name/id]", to view logging inside container "docker logs [name/id]" (or logs --follow to tail/watch), to connect to a running container's shell "docker exec -it <mycontainer> bash"
 
 ## Events that create new images
 
