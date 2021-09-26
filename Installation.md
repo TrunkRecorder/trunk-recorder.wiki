@@ -55,8 +55,6 @@ If you are using uploadScript to connect to for example liquidsoap socket/s runn
 
 uploadScript function will execute your script within the container, passing your script an absolute path of inside the container, so you will need for example a symlink to connect this back to your recordings if liquisoap on he outside of the container is to find them: ln -s /REPLACE/WITH/PATH/TO/DIR /app
 
-Once you have gotten your config and testing done you can set docker to run trunk recorder in the background at boot by replacing "-it" with "-d --restart always" and running that once, this will start the image in the background (-d) and start automatically and on failure. 
-
 ## Useful Docker commands
 
 * To view running containers (images started with run) and see their name/id "docker container list"
@@ -64,7 +62,7 @@ Once you have gotten your config and testing done you can set docker to run trun
 * To view container parameters "docker inspect [name/id]"
 * To view logs inside container "docker logs [name/id]" (or logs --follow to tail/watch)
 * To connect to a running container's shell "docker exec -it <mycontainer> bash"
-
+* To run container in background and restart on failure and boot replace "run -it" with "run -d --restart always"
 
 ## Events that create new images
 
