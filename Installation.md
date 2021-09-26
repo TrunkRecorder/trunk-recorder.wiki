@@ -23,7 +23,7 @@ To get started, create a directory and place your **config.json** file there and
 
 ```bash
 docker run -it \
-  --privileged -e TZ=$(cat /etc/timezone) --user "$(id -u):$(id -g)" \
+  --privileged -e TZ=$(cat /etc/timezone) \
   -v /REPLACE/WITH/PATH/TO/DIR:/app \
   -v /var/run/dbus:/var/run/dbus \
   -v /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket \
@@ -45,7 +45,9 @@ services:
       - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket 
       - ./:/app
 ```
-Note: by default docker will create recordings (and directories) in /REPLACE/WITH/PATH/TO/DIR/media with owner and group 'root'
+## Docker notes and tips
+
+Note: by default docker will create recordings (and directories) in /REPLACE/WITH/PATH/TO/DIR/media with owner and group 'root', you can specify a different user/group id with --user "$(id -u):$(id -g)"
 
 If you want to use the uploadScript setting to for example run a python script, make your shebang is #!/usr/bin/python2 or #!/usr/bin/python3 as #!/usr/bin/python is not present.
 
