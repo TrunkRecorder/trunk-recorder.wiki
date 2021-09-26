@@ -45,7 +45,9 @@ services:
       - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket 
       - ./:/app
 ```
-If you want to run a python script for example with the uploadScript setting, make your shebang #!/usr/bin/python2 or #!/usr/bin/python3 as #!/usr/bin/python is not present.
+Note: by default docker will create recordings in /REPLACE/WITH/PATH/TO/DIR/media with owner and group 'root'
+
+If you want to use the uploadScript setting to for example run a python script, make your shebang is #!/usr/bin/python2 or #!/usr/bin/python3 as #!/usr/bin/python is not present.
 
 Also be aware that uploadScript function will pass your (outside of container) script an absolute path of inside the container, so you will need for example a symlink to connect this back to your recordings: ln -s /REPLACE/WITH/PATH/TO/DIR /app
 
