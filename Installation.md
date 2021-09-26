@@ -58,10 +58,15 @@ uploadScript function will execute your script within the container, passing you
 Once you have gotten your config and testing done you can set docker to run trunk recorder in the background at boot by replacing "-it" with "-d --restart always" and running that once, this will start the image in the background (-d) and start automatically and on failure. 
 
 To view running containers (images started with run) and see their name/id "docker container list"
+
 To rename a container, "docker rename currentName newName"
+
 To view container parameters "docker inspect [name/id]"
+
 To view logs inside container "docker logs [name/id]" (or logs --follow to tail/watch)
+
 To connect to a running container's shell "docker exec -it <mycontainer> bash"
+
 
 ## Events that create new images
 
