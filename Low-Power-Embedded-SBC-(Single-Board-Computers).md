@@ -8,6 +8,8 @@ The main draw back with this is that trunk recorder and sdr can be very cpu inte
 
 I have successfully run a pi3 with up to 2Mhz bandwidth and 6 recorders, but more comfortably 1.5mhz and 4 recorders, while also running several liquidsoap streams, but i suspect how you go will also be relative to how active your sources are.
 
-### Heat
-One thing to watch out with raspberry pi, is that by default they are not sold with cooling heatsinks or fan and you should watch your temperatures as under high load the cpu will throttle (reduce) its speed once over certain temperatures. You can buy after market cooling solutions though.
+One thing to watch out with raspberry pi, is that by default they are not sold with cooling heatsinks or fan and you should watch your temperatures as under high load the cpu will throttle (reduce) its speed once over certain temperatures. You can buy after market cooling solutions though, but running a fan (which being small can be quite noisy) may work against one of the reasons you bought a SBC.
 
+### Alternatives to Rpi3/4
+
+Unless you have a fairly small system to monitor you might be looking for something more powerful, while there are many options out there, at the time of writing this (2021), I feel one of the best value v performance is the [ODROID-N2+ by HardKernel](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram-2/), as its not a big jump in price over rpi but is a significant boost in performance and cooling capacity.
