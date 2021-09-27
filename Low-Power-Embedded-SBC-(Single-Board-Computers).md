@@ -1,6 +1,6 @@
 SBC can be low cost, noise, space and power usage option for 24/7 sdr decoding and streaming.
 
-These can be run with no monitor (headless) with remote control via ssh console and due to low dc power requirements can even be run off battery.
+These can optionally be run with no monitor (headless) with remote control via ssh console and due to low dc power requirements can even be run off battery.
 
 The 2 most popular, affordable and commonly available and used models are Raspberry Pi 3 and 4. Featuring quad core cpu running between 1.2ghz and 1.5ghz.
 
@@ -12,4 +12,7 @@ One thing to watch out with raspberry pi, is that by default they are not sold w
 
 ### Alternatives to Rpi3/4
 
-Unless you have a fairly small system to monitor you might be looking for something more powerful, while there are many options out there, at the time of writing this (2021), I feel one of the best value v performance is the [ODROID-N2+ by HardKernel](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram-2/), as its not a big jump in price over rpi but is a significant boost in performance and cooling capacity.
+Unless you have a fairly small system to monitor you might be looking for something more powerful, while there are many options out there, at the time of writing this (2021), I feel one of the best value v performance is the latest model by HardKernel [ODROID-N2+](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram-2/), as its not a big jump in price over rpi but is a significant boost in performance and cooling capacity.
+
+It features 6 cores running at 4x 2.4Ghz and 2x 2Ghz and a massive stock heatsink that works excellent without a fan even at high load, but even if you do need/want a fan it fits a larger one.
+
