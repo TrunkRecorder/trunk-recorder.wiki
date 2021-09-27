@@ -18,4 +18,4 @@ It features 6 cores running at 4x 2.4Ghz and 2x 2Ghz and a massive stock heatsin
 
 Here are some graphs showing system performance of rpi3 (w/ heatsink no fan) vs n2+ (stock heatsink no fan) both running the exact same system config: 2x SDR, 1.35Mhz (trunked p25, 4 recorders) & 0.250Mhz (1 conventional p25 recorder):
 
-![](https://user-images.githubusercontent.com/1000743/134990764-d41c81a4-1b96-4f22-a74e-23537736f763.png) ![](https://user-images.githubusercontent.com/1000743/134991001-8e620d27-3f93-43c2-aea3-da786c9f00fd.png)
+![](https://user-images.githubusercontent.com/1000743/134991330-f9076bb4-ac0d-4709-a778-388193ae1f1a.png)
