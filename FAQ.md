@@ -27,8 +27,7 @@ This can occur for a various amount of reasons. The most common reason that you 
 
 ### **squelch and P25 systems**
 
-The `squelch` option should be left at 0 or _removed entirely_ from the sources config. Digital systems do not utilize squelch.
-
+The `squelch` option should be left at 0 or _removed entirely_ from the sources config if it is a trunked system. If it is P25 conventional you need to adjust a and squelch so the recorder knows when to stop decoding and finish a recording file. Otherwise you end up with all calls over several hours in one recording back to back with no gaps.
 
 ### **SDR's and sample rates**
 
