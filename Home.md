@@ -4,6 +4,7 @@ Welcome to the Trunk Recorder Wiki! Please use the sidebar for guided installati
 
 ## Hardware
 * [[SDRs]]
+* [[Low-Power"-Embedded-SBC-(Single-Board-Computers)]]
 
 ## Installing
 * [How to install on different platforms](Installation).
