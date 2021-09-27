@@ -1,4 +1,4 @@
-SBC can be low cost, noise, space and power usage for 24/7 sdr decoding and streaming solutions.
+SBC can be low cost, noise, space and power usage option for 24/7 sdr decoding and streaming.
 
 These can be run with no monitor (headless) with remote control via ssh console and due to low dc power requirements can even be run off battery.
 
