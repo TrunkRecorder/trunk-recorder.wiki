@@ -34,3 +34,5 @@ The `squelch` option should be left at 0 or _removed entirely_ from the sources 
 Each RTL-SDR device should not exceed a `rate` (sample rate) more than `2400000`. Any more and you may cause overloading of the RTL-SDR.
 
 More powerful SDRs, such as the LimeSDR, HackRF, and the likes thereof, are generally safe to bump the `samplerate` to the entire spectrum wishing to be monitored.
+
+If you dont need the bandwidth you will save processing power by reducing your bandwidth as much as possible. On RTL-SDR you can go down to 250000
