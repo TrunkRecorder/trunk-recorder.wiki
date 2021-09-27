@@ -1,6 +1,6 @@
 SBC can be low cost, noise, space and power usage option for 24/7 sdr decoding and streaming.
 
-These can optionally be run with no monitor (headless) with remote control via ssh console and due to low dc power requirements can even be run off battery. Trunk recorder provides pre-made Docker packages to run without having to install/compile from source saving much time [[Installation#docker]]
+These can optionally be run with no monitor (headless) with remote control via ssh console and due to low dc power requirements can even be run off battery. Trunk recorder provides pre-made Docker packages to run without having to compile from source saving much time and effort when installing or upgrading. [[Installation#docker]]
 
 The 2 most popular, affordable and commonly available and used models are Raspberry Pi 3 and 4. Featuring quad core cpu running between 1.2ghz and 1.5ghz.
 
