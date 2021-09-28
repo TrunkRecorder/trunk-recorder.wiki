@@ -10,6 +10,8 @@ I have successfully run a pi3 with up to 2Mhz bandwidth and 6 recorders, but mor
 
 One thing to watch out with raspberry pi, is that by default they are not sold with cooling heatsinks or fan and you should watch your temperatures as under high load the cpu will throttle (reduce) its speed once over certain temperatures. You can buy after market cooling solutions though, but running a fan (which being small can be quite noisy) may work against one of the reasons you bought a SBC.
 
+Another thing to consider, SBC commonly use micro SD cards for hard drives, but they have limit write cycle life, so if you have a very active system or just want to preserve the sd anyway, you can have your logs moved to a ram drive, [here is an example rpi3/4 script ](https://github.com/azlux/log2ram)
+
 ### Alternatives to Rpi3/4
 
 Unless you have a fairly small system to monitor you might be looking for something more powerful, while there are many options out there, at the time of writing this (2021), I feel one of the best value v performance is the latest model by HardKernel [ODROID-N2+](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram-2/), as its not a big jump in price over rpi but is a significant boost in performance and cooling capacity.
