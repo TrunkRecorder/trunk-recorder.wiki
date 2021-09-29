@@ -51,7 +51,7 @@ MOUNT="/mountPoint"
 PASSWORD="password"
 NAME="name-sent"
 STREAMID="internal-name"
-%include "stream.liq"
+%include "stream.inc"
 ```
 
 ## Stream Use
