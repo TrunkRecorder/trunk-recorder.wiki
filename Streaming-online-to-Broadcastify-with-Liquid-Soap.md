@@ -10,6 +10,8 @@ Once running it will look for .liq files in /etc/liquidsoap as to what it should
 
 The link at the top of the page has several versions, that for me are too complicated and I didnt need meta tags.
 
+## Stream/s Setup
+
 I run multiple streams, so I put the common code in a file called stream.inc and then put the individual settings for each in a .liq file and include stream.inc from each.
 
 Here is my stream.inc
@@ -50,4 +52,79 @@ PASSWORD="password"
 NAME="name-sent"
 STREAMID="internal-name"
 %include "stream.liq"
+```
+
+## Stream Use
+
+Trunk recorder sound files are queued by using the uploadScript setting that is run at the completion of each recording. Here is my python3 script that determines which stream to send a recording to and adds it to the specific liquid soap queue via a socket communication. Your logic for which stream to send it too will be based and your own setup and needs.
+
+```
+#!/usr/bin/python3
+import socket
+import sys
+import os
+import time
+import shutil
+
+filepath = sys.argv[1]
+filename = os.path.basename(filepath)
+jsonpath = os.path.splitext(filepath)[0] + ".json"
+a = filename.split('-')
+tg,other= a[0],a[1]
+
+
+# Create a UDS socket
+sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+
+# Connect the socket to the port where the server is listening
+
+delete = True
+if 'SYSTEM_NAME' in filepath:
+    with open('TALKGROUPS.list') as file:
+        talkgroups= file.readlines()
+
+    if tg in talkgroups:
+        server_address = '/var/run/liquidsoap/STREAMID1.sock'
+        delete = False
+    else:
+        server_address = '/var/run/liquidsoap/STREAMID2.sock'
+else:
+    server_address = '/var/run/liquidsoap/STREAMID3.sock'
+    delete = False
+
+print ('connecting to %s' % server_address)
+
+try:
+        sock.connect(server_address)
+except socket.error as msg:
+        print('socket error')
+        print(msg)
+        sys.exit(1)
+
+try:
+    # Send data
+    message = 'queue.push {0}\n\r'.format(filepath)
+   # print("message: {0}".format(message))
+   # print('sending "%s"' % message)
+    sock.sendall(message.encode())
+
+    amount_received = 0
+    amount_expected = len(message)
+    
+    data = sock.recv(16)
+    amount_received += len(data)
+   # print('received "%s"' % data)
+
+finally:
+    print('closing socket')
+    match = 0
+    quit = "exit\r\n"
+    sock.send(quit.encode())#to avoid disconnect without goodbye message, though not necessary :)
+    time.sleep(0.1) #to avoid disconnect without goodbye message, though not necessary :)
+    sock.close()    
+    if delete:
+        print('deleting files')
+        os.remove(filepath) 
+        os.remove(jsonpath) 
+
 ```
