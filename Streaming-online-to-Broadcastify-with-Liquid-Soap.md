@@ -1,3 +1,5 @@
+Liquid soap can run multiple streams, maintaining queues of wav or mp3 file and much more https://www.liquidsoap.info/
+
 Based off following guide: [Broadcastify Legacy via Liquidsoap](https://wiki.radioreference.com/index.php/Streaming_with_Trunk_Recorder_and_Liquidsoap#How_do_we_stream_it.3F)
 
 Install liquidsoap and get the service going.
