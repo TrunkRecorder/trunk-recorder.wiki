@@ -39,3 +39,13 @@ output.icecast( %mp3(stereo=false, bitrate=16, samplerate=22050),
   host=HOST, port=80, password=PASSWORD, genre="Scanner",
   description="Scanner audio", mount=MOUNT,  name=NAME, user="source", stream)
 ```
+and then stream0.liq
+```
+#!/usr/bin/liquidsoap
+HOST="audioX.broadcastify.com"
+MOUNT="/mountPoint"
+PASSWORD="password"
+NAME="name-sent"
+STREAMID="internal-name"
+%include "stream.liq"
+```
