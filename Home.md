@@ -15,6 +15,7 @@ Welcome to the Trunk Recorder Wiki! Please use the sidebar for guided installati
 
 ## Setup
 * [Configuring a System with config.json](Configuring-a-System)
+* [Performance considerations](Performance-considerations)
 
 ## Running
 * [Running Trunk-Recorder](Running-Trunk-Recorder)
