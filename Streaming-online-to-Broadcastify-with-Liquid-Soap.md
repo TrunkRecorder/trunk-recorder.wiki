@@ -8,6 +8,8 @@ Note: In debian >= 10.0 a init startup script does not seems to be included by d
 
 Once running it will look for .liq files in /etc/liquidsoap as to what it should do on startup. You can either put your config files there, or symlink them there, or symlink /etc/liquidsoad to somewhere else where you keep your scripts.
 
+Note that once liquid soap is running a config and connected to broadcastify your stream will appear as online, regardless of if trunk recorder is running and sending anything to liquid soap or not.
+
 ## Stream Setup
 
 I run multiple streams, so I put the common code in a file called stream.inc and then put the individual settings for each in a .liq file and include stream.inc from each.
