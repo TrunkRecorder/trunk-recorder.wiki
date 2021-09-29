@@ -23,7 +23,7 @@ Welcome to the Trunk Recorder Wiki! Please use the sidebar for guided installati
 ## Playback & Sharing
 By default, Trunk Recorder records and dumps recorded audio files into a directory of your choosing (along with a JSON file if configured to do so). Here are a couple of options to make it easier to browse through recordings (and share them on the Internet).
 
-* [[Uploading-to-OpenMHz]] _Optional_[OpenMHz](https://openmhz.com/)
+* [[Uploading-to-OpenMHz]]
 * [Broadcastify Calls (API)](https://forums.radioreference.com/threads/405236/)-[Wiki](https://wiki.radioreference.com/index.php/Broadcastify-Calls-Trunk-Recorder)
 * [[Streaming-online-to-Broadcastify-with-Liquid-Soap]]
 * [Broadcastify Legacy via Liquidsoap](https://wiki.radioreference.com/index.php/Streaming_with_Trunk_Recorder_and_Liquidsoap)
