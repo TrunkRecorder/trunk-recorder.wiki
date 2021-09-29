@@ -5,3 +5,5 @@ The simplest way is just with "top" command, where you can see your load average
 Another simple terminal program that can show this (load) over time in a graph is 'ttyload' but it will only show you history while you're running it.
 
 For longer term monitoring you can use 'munin' which stores records/graphs over day/week/month for all system resources. (keep in mind with this though that it currently logs at 5 minute interval so it wont necessarily catch intermittent high load generated during a call recording if your system is not very active, this is where watching live in terminal while a recording is taking place is still necessary.
+
+You should also and likely will automatically check the output recordings as there may be weak signal or other problems, they can be optionally deleted or not.
