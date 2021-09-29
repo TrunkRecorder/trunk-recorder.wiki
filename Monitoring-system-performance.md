@@ -1,4 +1,4 @@
-What ever your setup, once running, you should monitor your resource usage, as running out of CPU will cause trunk recorder to drop voice signals and create garble/noises. You can see this happening in the console with printing of OOOOOO's [[FAQ#i-am-seeing-a-lot-of-0000s-or-oooos-in-my-console]]
+What ever your setup, once running, you should monitor your resource usage, as running out of CPU will cause trunk recorder to drop voice signals and create garble/noises. You can see this happening in the console with printing of OOOOOO's [[FAQ#i-am-seeing-a-lot-of-0000s-or-oooos-in-my-console]] And you will need to either upgrade your system or reduce allocated bandwidth/recorders.
 
 The simplest way is just with "top" command, where you can see your load average over 1,5 & 15 minute average as well as momentary cpu usage. CPU usage is 100% per cpu core and load is 1.0 per core, so 4 core will maxed out at 4.0 load and 400% usage, but you'll start to see OOOO's before that.
 
