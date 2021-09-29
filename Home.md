@@ -25,7 +25,7 @@ By default, Trunk Recorder records and dumps recorded audio files into a directo
 
 * [[Uploading-to-OpenMHz]]
 * [Broadcastify Calls (API)](https://forums.radioreference.com/threads/405236/)-[Wiki](https://wiki.radioreference.com/index.php/Broadcastify-Calls-Trunk-Recorder)
-* [Streaming-online-to-Broadcastify-with-Liquid-Soap](Streaming online to Broadcastify with Liquid Soap)
+* [Streaming online to Broadcastify with Liquid Soap](Streaming-online-to-Broadcastify-with-Liquid-Soap)
 * [Broadcastify Legacy via Liquidsoap](https://wiki.radioreference.com/index.php/Streaming_with_Trunk_Recorder_and_Liquidsoap)
 * [Trunk Player](https://github.com/ScanOC/trunk-player) - A great Python-based server. Requires knowledge of Python and nginx.
 * Jason McHuff's (@rosecitytransit) [audioplayer.php Web page](https://github.com/rosecitytransit/trunk-recorder/blob/master/audioplayer.php) 
