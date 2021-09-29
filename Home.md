@@ -26,8 +26,8 @@ Welcome to the Trunk Recorder Wiki! Please use the sidebar for guided installati
 By default, Trunk Recorder records and dumps recorded audio files into a directory of your choosing (along with a JSON file if configured to do so). Here are a couple of options to make it easier to browse through recordings (and share them on the Internet).
 
 * [[Uploading-to-OpenMHz]]
-* [Broadcastify Calls (API)](https://forums.radioreference.com/threads/405236/)-[Wiki](https://wiki.radioreference.com/index.php/Broadcastify-Calls-Trunk-Recorder)
 * [Streaming online to Broadcastify with Liquid Soap](Streaming-online-to-Broadcastify-with-Liquid-Soap)
+* [Broadcastify Calls (API)](https://forums.radioreference.com/threads/405236/)-[Wiki](https://wiki.radioreference.com/index.php/Broadcastify-Calls-Trunk-Recorder)
 * [Trunk Player](https://github.com/ScanOC/trunk-player) - A great Python-based server. Requires knowledge of Python and nginx.
 * Jason McHuff's (@rosecitytransit) [audioplayer.php Web page](https://github.com/rosecitytransit/trunk-recorder/blob/master/audioplayer.php) 
   * See v2 and a "live" version at [rosecitytransit/trunk-recorder:kcmscanner](https://github.com/rosecitytransit/trunk-recorder/tree/kcmscanner)
