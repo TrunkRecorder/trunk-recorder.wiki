@@ -10,7 +10,7 @@ Once running it will look for .liq files in /etc/liquidsoap as to what it should
 
 The link at the top of the page has several versions, that for me are too complicated and I didnt need meta tags.
 
-## Stream/s Setup
+## Stream Setup
 
 I run multiple streams, so I put the common code in a file called stream.inc and then put the individual settings for each in a .liq file and include stream.inc from each.
 
@@ -56,7 +56,7 @@ STREAMID="internal-name"
 
 ## Stream Use
 
-Trunk recorder sound files are queued by using the uploadScript setting that is run at the completion of each recording. Here is my python3 script that determines which stream to send a recording to and adds it to the specific liquid soap queue via a socket communication. Your logic for which stream to send it too will be based and your own setup and needs.
+Trunk recorder sound files are queued by using the uploadScript setting that is run at the completion of each recording. Here is my python3 script that determines which stream to send a recording to and adds it to the specific liquid soap queue via a socket communication. Your logic for which stream to send it too will be based and your own setup and needs. Mine uses a txt file with one talkgroup id per line called TALKGROUP.list which acts as a whitelist to send those calls to STREAM0 from SYSTEM_NAME, and anything not in that list goes into STREAMID1. And everything from the other system I monitor goes into STREAM2.
 
 ```
 #!/usr/bin/python3
@@ -84,12 +84,12 @@ if 'SYSTEM_NAME' in filepath:
         talkgroups= file.readlines()
 
     if tg in talkgroups:
-        server_address = '/var/run/liquidsoap/STREAMID1.sock'
+        server_address = '/var/run/liquidsoap/STREAMID0.sock'
         delete = False
     else:
-        server_address = '/var/run/liquidsoap/STREAMID2.sock'
+        server_address = '/var/run/liquidsoap/STREAMID1.sock'
 else:
-    server_address = '/var/run/liquidsoap/STREAMID3.sock'
+    server_address = '/var/run/liquidsoap/STREAMID2.sock'
     delete = False
 
 print ('connecting to %s' % server_address)
