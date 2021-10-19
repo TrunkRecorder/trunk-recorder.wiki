@@ -27,7 +27,7 @@ async def echo(websocket, path):
         #if data['type'] == 'recorder':#uncomment to filter, adjust as needed
            #print(message)#uncomment to filter
 
-start_server = websockets.serve(echo, "127.0.0.0.1", 8000)
+start_server = websockets.serve(echo, "127.0.0.1", 8000)
 
 asyncio.get_event_loop().run_until_complete(start_server)
 asyncio.get_event_loop().run_forever()
