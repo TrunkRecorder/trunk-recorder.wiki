@@ -45,6 +45,7 @@ services:
       - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket 
       - ./:/app
 ```
+## Docker Upgrades
 To update to the latest stable version using [Docker Compose](https://docs.docker.com/compose/) file:
 
 ```bash
