@@ -45,6 +45,15 @@ services:
       - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket 
       - ./:/app
 ```
+To update to the latest stable version using [Docker Compose]:
+
+```bash
+sudo docker pull robotastic/trunk-recorder:latest
+sudo docker-compose down
+sudo docker rm trunk-recorder
+sudo docker-compose up -d
+```
+
 ## Docker notes and tips
 
 The above command will run trunk recorder in docker as root, so will create recordings (and directories) in /REPLACE/WITH/PATH/TO/DIR/media with owner and group 'root', you can specify a different user/group id with --user "$(id -u):$(id -g)" to use current user or specify uid/gid.
