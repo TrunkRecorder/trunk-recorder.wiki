@@ -57,7 +57,7 @@ sudo docker-compose up -d
 To update to a test/debug branch version using [Docker Compose](https://docs.docker.com/compose/) file:
 
 ```bash
-sudo docker build https://github.com/robotastic/trunk-recorder.git#<BRANCH-NAME> -t robotastic/<BRANCH-NAME>
+sudo docker build https://github.com/robotastic/trunk-recorder.git#<BRANCH-NAME> -t robotastic/trunk-recorder:<BRANCH-NAME>
 sudo docker-compose down
 sudo vi docker-compose.yaml
 ```
@@ -65,7 +65,7 @@ sudo vi docker-compose.yaml
 version: '3'
 services:
   recorder:
-    image: robotastic/<BRANCH-NAME>
+    image: robotastic/trunk-recorder:<BRANCH-NAME>
     container_name: trunk-recorder
     restart: always
     privileged: true
