@@ -30,7 +30,24 @@ docker run -it \
   robotastic/trunk-recorder:latest
 ```
 
-To use it as part of a [Docker Compose](https://docs.docker.com/compose/) file:
+## Docker Compose
+
+Docker Compose is a tool for running single or multi-container applications on Docker. A Compose file is used to define how the one or more containers that make up your application are configured. Once you have a Compose file, you can create and start your application with a single command.
+
+To use trunk-recorder as part of a [Docker Compose](https://docs.docker.com/compose/) file first create a directory for the application to run:
+```bash
+sudo mkdir -p /home/radio/trunk-recorder
+```
+Then copy your **config.json** and **talkgroup.csv** file to the newly created directory:
+```bash
+sudo cp /path/to/config.json /home/radio/trunk-recorder
+sudo cp /path/to/talkgroup.csv /home/radio/trunk-recorder
+```
+Next, create a **docker-compose.yml** file:
+```bash
+sudo vi /home/radio/trunk-recorder/docker-compose.yaml
+```
+The contents of the **docker-compose.yml** file should be similar to this:
 
 ```yaml
 version: '3'
@@ -43,9 +60,23 @@ services:
     volumes:
       - /var/run/dbus:/var/run/dbus 
       - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket 
-      - ./:/app
+      - /home/radio/trunk-recorder:/app
 ```
-## Docker Updates
+Modify your **config.json** file to ensure that the captureDir is set to a subdirectory of /app/:
+```bash
+  "captureDir": "/app/media"
+```
+Change to the home directory and start the Docker containers:
+```bash
+cd /home/radio/trunk-recorder
+sudo docker-compose up
+```
+Once you have confirmed trunk-recorder is running correctly, you can start the containers in detached (background) mode:
+```bash
+cd /home/radio/trunk-recorder
+sudo docker-compose up -d
+```
+## Docker Compose Updates
 To update to the latest stable version using [Docker Compose](https://docs.docker.com/compose/) file:
 
 ```bash
