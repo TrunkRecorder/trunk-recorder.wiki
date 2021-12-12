@@ -128,7 +128,7 @@ uploadScript function will execute your script within the container, passing you
 * To rename a container, "docker rename currentName newName"
 * To view container parameters "docker inspect [name/id]"
 * To view logs inside container "docker logs [name/id]" (or logs --follow to tail/watch)
-* To connect to a running container's shell "docker exec -it <mycontainer> bash"
+* To connect to a running container's shell "docker exec -it [name/id] bash"
 * To run container in background and restart on failure and boot replace "run -it" with "run -d --restart always"
 
 ## Events that create new images
