@@ -61,6 +61,10 @@ services:
     container_name: trunk-recorder
     restart: always
     privileged: true
+    environment:
+        - TZ=$(cat
+    logging:
+        options: 'max-size=10m,max-file=5'
     volumes:
       - /var/run/dbus:/var/run/dbus 
       - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket 
