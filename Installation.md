@@ -24,6 +24,7 @@ To get started, create a directory and place your **config.json** file there and
 ```bash
 docker run -it \
   --privileged -e TZ=$(cat /etc/timezone) \
+  --log-opt max-size=10m --log-opt max-file=5 \
   -v /REPLACE/WITH/PATH/TO/DIR:/app \
   -v /var/run/dbus:/var/run/dbus \
   -v /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket \
