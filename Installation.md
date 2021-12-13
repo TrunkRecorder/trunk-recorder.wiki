@@ -132,7 +132,7 @@ You can edit an existing container config (visible via inspect command) by stopp
 * To view running containers (images started with run) and see their name/id "docker container list"
 * To rename a container, "docker rename currentName newName"
 * To view container parameters "docker inspect [name/id]"
-* To view logs inside container "docker logs [name/id]" (or logs --follow to tail/watch)
+* To view logs inside container "docker logs [name/id]" (or logs --follow to tail/watch) (alternatively the log is default stored in host /var/lib/docker/containers/[id]/[id]-json.log - so can tail it just from here)
 * To connect to a running container's shell "docker exec -it [name/id] bash"
 * To run container in background and restart on failure and boot replace "run -it" with "run -d --restart always"
 
