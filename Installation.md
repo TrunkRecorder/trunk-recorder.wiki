@@ -23,9 +23,10 @@ To get started, create a directory and place your **config.json** file there and
 
 ```bash
 docker run -it \
-  --privileged -e TZ=$(cat /etc/timezone) \
+  --privileged\
   --log-opt max-size=10m --log-opt max-file=5 \
   -v /REPLACE/WITH/PATH/TO/DIR:/app \
+  -v /etc/localtime:/etc/localtime:ro \
   -v /var/run/dbus:/var/run/dbus \
   -v /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket \
   robotastic/trunk-recorder:latest
@@ -68,6 +69,7 @@ services:
       - /var/run/dbus:/var/run/dbus 
       - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket 
       - /home/radio/trunk-recorder:/app
+      - /etc/localtime:/etc/localtime:ro
 ```
 Modify your **config.json** file to ensure that the captureDir is set to a subdirectory of /app/:
 ```bash
