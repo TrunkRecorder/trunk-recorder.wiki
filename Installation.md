@@ -123,6 +123,10 @@ If you are using uploadScript to connect to for example liquidsoap socket/s runn
 
 uploadScript function will execute your script within the container, passing your script an absolute path of inside the container, so you will need for example a symlink to connect this back to your recordings if liquisoap on he outside of the container is to find them: ln -s /REPLACE/WITH/PATH/TO/DIR /app
 
+You will want some log rotation/limits otherwise your disk will fill up, such as option --log-opt max-size=10m --log-opt max-file=5
+
+You can edit an existing container config (visible via inspect command) by stopping the container, edit either config.v2.json or hostconfig.json in  /var/lib/docker/containers/[id]/ , restart docker service: systemctl restart docker. and the changes should have taken effect.
+
 ## Useful Docker commands
 
 * To view running containers (images started with run) and see their name/id "docker container list"
