@@ -32,7 +32,7 @@ docker run -it \
 ```
 Consider substituting "trunk-recorder:latest" with the exact version you want, visible here https://hub.docker.com/r/robotastic/trunk-recorder/tags, as otherwise in the future it can be hard to work out what version you got at the time. 
 
-This will run docker & trunk recorder with the terminal attached, so you see any output, and it dies with your terminal or ctrl+x, see "Docker notes and tips" for the command to daemonize it (background with auto restart) but consider converting your command into a docker-compose config to save it for later, handy when upgrading. https://www.composerize.com/ can convert it for you.
+This will run docker & trunk recorder with the terminal attached, so you see any output, and it dies with your terminal or ctrl+c, see "Docker notes and tips" for the command to daemonize it (background with auto restart) but consider converting your command into a docker-compose config to save it for later, handy when upgrading. https://www.composerize.com/ can convert it for you.
 
 ## Docker Compose
 
