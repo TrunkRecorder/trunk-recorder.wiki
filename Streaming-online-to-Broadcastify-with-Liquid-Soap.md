@@ -19,12 +19,10 @@ Here is my stream.inc
 set("tag.encodings",["UTF-8","ISO-8859-1"])
 
 # Configure Logging
-set("log.file",false)
-set("log.level",3)# 5 debuc
 set("log.stdout",false)
-set("log.syslog",true)
-set("log.syslog.facility","DAEMON")
-set("log.syslog.program","liquidsoap-#{STREAMID}")
+set("log.file",true)
+set("log.file.path","<syslogdir>/<script>-#{STREAMID}.log")
+set("log.level",3)# 5 debug
 
 # create a socket to send commands to this instance of liquidsoap
 set("server.socket",true)
