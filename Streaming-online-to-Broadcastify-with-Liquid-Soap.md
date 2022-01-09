@@ -1,14 +1,14 @@
-Liquid soap can run multiple streams, maintaining queues of wav or mp3 file and much more https://www.liquidsoap.info/
+LiquidSoap can run multiple streams, maintain queues of *.wav or *.mp3 files; https://www.liquidsoap.info/
 
-Based off following guide: [Broadcastify Legacy via Liquidsoap](https://wiki.radioreference.com/index.php/Streaming_with_Trunk_Recorder_and_Liquidsoap#How_do_we_stream_it.3F)
+Based off the following guide: [Broadcastify Legacy via Liquidsoap](https://wiki.radioreference.com/index.php/Streaming_with_Trunk_Recorder_and_Liquidsoap#How_do_we_stream_it.3F)
 
-Install liquidsoap and get the service going.
+Install liquidsoap and get the service going. This can be accomplished by doing `apt install liquidsoap` - if you run a non-apt flavor of linux, you can search for `liquidsoap` and it'll show up.
 
-Note: In debian >= 10.0 a init startup script does not seems to be included by default. Liquid soap provides a script to set this up, but i didnt have great luck with it instead resorting to getting the old Debian 9 /etc/init.d/ script and using that. https://github.com/savonet/liquidsoap-daemon/
+* Note: In Debian >= 10.0 a init startup script does not seem to be included by default. Liquid soap provides a script to set this up, but i didn't have great luck with it instead of resorting to getting the old Debian 9 `/etc/init.d/` script and using that. https://github.com/savonet/liquidsoap-daemon/
 
-Once running it will look for .liq files in /etc/liquidsoap as to what it should do on startup. You can either put your config files there, or symlink them there, or symlink /etc/liquidsoad to somewhere else where you keep your scripts.
+Once running it will look for `*.liq` files in `/etc/liquidsoap` as to what it should do on startup. You can either put your config files there, or symlink them there, or symlink `/etc/liquidsoap` to somewhere else where you keep your scripts.
 
-Note that once liquid soap is running a config and connected to broadcastify your stream will appear as online, regardless of if trunk recorder is running and sending anything to liquid soap or not.
+Note that once liquid soap is running a config and connected to broadcastify your stream will appear as online, **regardless of whether trunk-recorder is running** and sending anything to liquid soap or not.
 
 ## Stream Setup
 
@@ -22,14 +22,13 @@ set("tag.encodings",["UTF-8","ISO-8859-1"])
 set("log.stdout",false)
 set("log.file",true)
 set("log.file.path","<syslogdir>/<script>-#{STREAMID}.log")
-set("log.level",3)# 5 debug
+set("log.level",3) # 5 debug
 
 # create a socket to send commands to this instance of liquidsoap
 set("server.socket",true)
 set("server.socket.path","<sysrundir>/#{STREAMID}.sock")
 set("server.socket.permissions",511)
-# This creates a 1 second silence period generated programmatically (no disk reads)
-silence = blank(duration=1.)
+silence = blank(duration=1.) # Create a 1 second silence period - can be reduced down to 0.1 if desired for a gatlin gun of audio transmissions. 
 
 recorder_queue = request.queue()
 recorder_queue = server.insert_metadata(id="S4",recorder_queue)
@@ -37,11 +36,11 @@ recorder_queue = server.insert_metadata(id="S4",recorder_queue)
 # If there is anything in the queue, play it.  If not, play the silence defined above repeatedly:
 stream = fallback(track_sensitive=false, [recorder_queue, silence])
 
-output.icecast( %mp3(stereo=false, bitrate=16, samplerate=22050),
-  host=HOST, port=80, password=PASSWORD, genre="Scanner",
-  description="Scanner audio", mount=MOUNT,  name=NAME, user="source", stream)
+output.icecast(%mp3(stereo=false, bitrate=16, samplerate=22050), host=HOST, port=80, password=PASSWORD, genre="Scanner", description="Scanner audio", mount=MOUNT, name=NAME, user="source", stream)
 ```
-and then stream0.liq
+
+...and then stream0.liq
+
 ```
 #!/usr/bin/liquidsoap
 HOST="audioX.broadcastify.com"
@@ -52,11 +51,14 @@ STREAMID="internal-name"
 %include "stream.inc"
 ```
 
+Change `audioX` under `HOST` to the audio server ID. `audio1`, `audio2`, etc.
+
+
 ## Stream Use
 
-Trunk recorder sound files are queued by using the uploadScript setting that is run at the completion of each recording. Here is my python3 script that determines which stream to send a recording to and adds it to the specific liquid soap queue via a socket communication. Your logic for which stream to send it too will be based and your own setup and needs. Mine uses a txt file with one talkgroup id per line called TALKGROUP.list which acts as a whitelist to send those calls to STREAM0 from SYSTEM_NAME, and anything not in that list goes into STREAMID1. And everything from the other system I monitor goes into STREAM2. There is also some logic to determine if to delete the wav file or not, as during testing I keep some recordings for review later. Details about the recording passed to this script, from trunk recorder, are available in filepath, or by parsing the associated json file at jsonpath (this example does not but the variable is there). These can be used to work out what to do with it and potentially passed onto broadcastify as meta tags if you want.
+Trunk recorder sound files are queued by using the `uploadScript` setting that is run at the completion of each recording per each system. Here is my python3 script that determines which stream to send a recording to and adds it to the specific liquid soap queue via a socket communication. Your logic for which stream to send it too will be based and your own setup and needs. Mine uses a txt file with one talkgroup id per line called TALKGROUP.list which acts as a whitelist to send those calls to STREAM0 from SYSTEM_NAME, and anything not in that list goes into STREAMID1. And everything from the other system I monitor goes into STREAM2. There is also some logic to determine if to delete the wav file or not, as during testing I keep some recordings for review later. Details about the recording passed to this script, from trunk recorder, are available in filepath, or by parsing the associated JSON file at jsonpath (this example does not but the variable is there). These can be used to work out what to do with it and potentially passed onto broadcastify as meta tags if you want.
 
-```
+```python
 #!/usr/bin/python3
 import socket
 import sys
@@ -117,12 +119,12 @@ finally:
     print('closing socket')
     match = 0
     quit = "exit\r\n"
-    sock.send(quit.encode())#to avoid disconnect without goodbye message, though not necessary :)
+    sock.send(quit.encode()) #to avoid disconnect without goodbye message, though not necessary :)
     time.sleep(0.1) #to avoid disconnect without goodbye message, though not necessary :)
-    sock.close()    
+    sock.close()
     if delete:
         print('deleting files')
-        os.remove(filepath) 
-        os.remove(jsonpath) 
+        os.remove(filepath)
+        os.remove(jsonpath)
 
 ```
