@@ -28,7 +28,7 @@ set("log.level",3) # 5 debug
 set("server.socket",true)
 set("server.socket.path","<sysrundir>/#{STREAMID}.sock")
 set("server.socket.permissions",511)
-silence = blank(duration=1.) # Create a 1 second silence period - can be reduced down to 0.1 if desired for a gatlin gun of audio transmissions. 
+silence = blank(duration=1.) # Create a 1 second silence period - can be reduced down to 0.1 if desired - but not recommended. 
 
 recorder_queue = request.queue()
 recorder_queue = server.insert_metadata(id="S4",recorder_queue)
