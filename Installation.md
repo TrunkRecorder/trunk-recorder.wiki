@@ -347,7 +347,7 @@ This page assumes the following.
 (It takes about 1 minute for this section.)
 ```
 sudo su -
-echo "deb http://www.deb-multimedia.org/ buster main non-free" | tee /etc/apt/sources.list.d/multimedia.org.list
+echo "deb http://www.deb-multimedia.org/ bullseye main non-free" | tee /etc/apt/sources.list.d/multimedia.org.list
 apt install debian-keyring -y
 gpg --keyserver pgp.mit.edu --recv-keys 5C808C2B65558117
 gpg --armor --export 5C808C2B65558117 | apt-key add -
