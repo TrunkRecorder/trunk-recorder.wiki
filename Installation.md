@@ -346,13 +346,12 @@ This page assumes the following.
 ## FDK-AAC
 (It takes about 1 minute for this section.)
 ```
-sudo su -
-echo "deb http://www.deb-multimedia.org/ bullseye main non-free" | tee /etc/apt/sources.list.d/multimedia.org.list
-apt install debian-keyring -y
-gpg --keyserver pgp.mit.edu --recv-keys 5C808C2B65558117
-gpg --armor --export 5C808C2B65558117 | apt-key add -
-apt update
-apt install fdkaac -y
+sudo echo 'deb http://www.deb-multimedia.org/ bullseye main non-free' >> /etc/apt/sources.list
+sudo apt install debian-keyring -y
+sudo gpg --keyserver pgp.mit.edu --recv-keys 5C808C2B65558117
+sudo gpg --armor --export 5C808C2B65558117 | apt-key add -
+sudo apt update
+sudo apt install fdkaac -y
 ```
 
 ## Setup
