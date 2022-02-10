@@ -363,14 +363,15 @@ sudo apt install fdkaac -y
 sudo apt update
 sudo apt -y upgrade
 sudo apt -y install gnuradio gnuradio-dev gr-osmosdr libhackrf-dev libuhd-dev git cmake build-essential libboost-all-dev libusb-1.0-0-dev libcppunit-dev liblog4cpp5-dev libssl-dev autoconf automake libass-dev libfreetype6-dev libsdl2-dev libtheora-dev libtool libva-dev libvdpau-dev libvorbis-dev libxcb1-dev libxcb-shm0-dev libxcb-xfixes0-dev pkg-config texinfo zlib1g-dev libcurl4-openssl-dev sox
-git clone https://github.com/robotastic/trunk-recorder.git ~/trunk-recorder/
-
 ```
 ## Build
-(It takes about half hour to do this with a Class 10 SD Card. But 10 minutes with a RPI4)
+(It takes about 15 - 30 minutes to do this with a Class 10 SD Card. But 10 - 15 minutes with a RPI4)
 ```
+git clone https://github.com/robotastic/trunk-recorder.git ~/trunk-recorder/
 cd ~/trunk-recorder
-cmake .
+mkdir build
+cd build
+cmake ..
 make -j `nproc`
 ```
 Note:  If the Pi hangs during the final make -k 'nproc' command, try this instead (it may take longer but may also prevent locking up the Pi due to all processor cores being 100% in use):
