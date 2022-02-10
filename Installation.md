@@ -349,7 +349,7 @@ This page assumes the following.
 echo 'deb http://www.deb-multimedia.org/ bullseye main non-free' | sudo tee -a /etc/apt/sources.list
 sudo apt install debian-keyring -y
 sudo gpg --keyserver pgp.mit.edu --recv-keys 5C808C2B65558117
-sudo gpg --armor --export 5C808C2B65558117 | apt-key add -
+sudo gpg --armor --export 5C808C2B65558117 | sudo apt-key add -
 sudo apt update
 sudo apt install fdkaac -y
 ```
