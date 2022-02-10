@@ -346,7 +346,7 @@ This page assumes the following.
 ## FDK-AAC
 (It takes about 1 minute for this section.)
 ```
-sudo echo 'deb http://www.deb-multimedia.org/ bullseye main non-free' >> /etc/apt/sources.list
+echo 'deb http://www.deb-multimedia.org/ bullseye main non-free' | sudo tee -a /etc/apt/sources.list
 sudo apt install debian-keyring -y
 sudo gpg --keyserver pgp.mit.edu --recv-keys 5C808C2B65558117
 sudo gpg --armor --export 5C808C2B65558117 | apt-key add -
