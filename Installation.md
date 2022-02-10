@@ -9,7 +9,7 @@ Other installation methods:
   * [Ubuntu 20 Series](#ubuntu-20-series)
 * [Arch Linux](#arch-linux)
 * [macOS](#macos)
-* [Raspberry Pi](#raspberry-pi)
+* [Raspberry Pi OS](#raspberry-pi-os)
 * [Raspberry Pi 3B+ or newer - 64bit](#raspberry-pi-64)
 
 **PLEASE NOTE:** Some packages currently listed in various installation steps below are outdated. Sometimes the package manager will be able to passively recommend the proper package, and other times, it will throw an error and halt install. Let us know on the Gitter.im chat so we can fix it, or edit the wiki directly.
@@ -305,7 +305,7 @@ Download and make the command line [**fdkaac** program](https://github.com/nu774
 ```
 
 ***
-# Raspberry Pi
+# Raspberry Pi OS
 
 **Unless you need to modify source code, you probably want to use [Docker](#docker) instead**. Gathering all dependencies and compiling trunk-recorder for Raspberry Pi takes a very long time (almost 3 hours!). Docker takes less than 10 minutes to get up and running.
 
@@ -343,6 +343,18 @@ This page assumes the following.
       - Select **P2 SSH** and press <kbd>Enter</kbd>.
       - Select **Yes** to the question **Would you like the SSH server to be enabled?** and press <kbd>Enter</kbd>.
 
+## FDK-AAC
+(It takes about 1 minute for this section.)
+```
+sudo su -
+echo "deb http://www.deb-multimedia.org/ buster main non-free" | tee /etc/apt/sources.list.d/multimedia.org.list
+apt install debian-keyring -y
+gpg --keyserver pgp.mit.edu --recv-keys 5C808C2B65558117
+gpg --armor --export 5C808C2B65558117 | apt-key add -
+apt update
+apt install fdkaac -y
+```
+
 ## Setup
 (It takes about 15 - 30 minutes for this section.)
   * This will get updated information for your system.
@@ -352,28 +364,12 @@ This page assumes the following.
 sudo apt update
 sudo apt -y upgrade
 sudo apt -y install gnuradio gnuradio-dev gr-osmosdr libhackrf-dev libuhd-dev git cmake build-essential libboost-all-dev libusb-1.0-0.dev libcppunit-dev liblog4cpp5-dev libssl-dev autoconf automake libass-dev libfreetype6-dev libsdl2-dev libtheora-dev libtool libva-dev libvdpau-dev libvorbis-dev libxcb1-dev libxcb-shm0-dev libxcb-xfixes0-dev pkg-config texinfo zlib1g-dev libcurl4-openssl-dev sox
-git clone --depth 1 https://github.com/mstorsjo/fdk-aac ~/fdk-aac
-git clone https://github.com/nu774/fdkaac ~/fdk-aac-cli-enc
 git clone https://github.com/robotastic/trunk-recorder.git ~/trunk-recorder/
 
 ```
 ## Build
-(It takes about an hour and a half to do this with a Class 10 SD Card. But 20 minutes with a RPI4)
+(It takes about half hour to do this with a Class 10 SD Card. But 10 minutes with a RPI4)
 ```
-cd ~/fdk-aac
-autoreconf -fiv
-./configure
-make -j$(nproc)
-sudo make install
-
-cd ~/fdk-aac-cli-enc
-autoreconf -i
-./configure
-make
-sudo make install
-
-sudo ldconfig
-
 cd ~/trunk-recorder
 cmake .
 make -j `nproc`
