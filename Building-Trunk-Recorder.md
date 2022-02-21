@@ -16,6 +16,6 @@ make
 
 If you have a machine with 10GB or more of available RAM, with many CPU cores (4+) available, you can attach `-j` to the `make` argument: `make -j`. The result will be a faster compile time.
 
-If all goes well, you should see `[100%] Built target recorder` with the `recorder` executable in the `trunk-build` directory.
+If all goes well, you should see `[100%] Built target recorder` with the `trunk-recorder` executable in the `trunk-build` directory.
 
 ### Proceed to [Running Trunk Recorder](https://github.com/robotastic/trunk-recorder/wiki/Running-Trunk-Recorder)
