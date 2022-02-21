@@ -120,6 +120,8 @@ sudo docker-compose up -d
 
 ## Docker notes and tips
 
+If you get any errors about avahi-daemon, it might not be on your system and is needed, so you should install it and check its running.
+
 The above command will run trunk recorder in docker as root, so will create recordings (and directories) in /REPLACE/WITH/PATH/TO/DIR/media with owner and group 'root', you can specify a different user/group id with --user "$(id -u):$(id -g)" to use current user or specify uid/gid.
 
 If you want to use the uploadScript setting to for example run a python script, make your shebang is #!/usr/bin/python2 or #!/usr/bin/python3 as /usr/bin/python is not present in the container.
