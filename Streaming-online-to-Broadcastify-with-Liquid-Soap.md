@@ -168,7 +168,7 @@ try:
     # Send data
 
     message = 'request.queue_0.push {0}\n\r'.format(filepath) #was queue.push LS < 2
-    print('sending "%s"' % message)
+    print('sending "%s"' % message.strip())
     sock.sendall(message.encode())
 
 # useful for debugging by print liquidsoap socket response messages
