@@ -5,6 +5,53 @@ Based off the following guide: [Broadcastify Legacy via Liquidsoap](https://wiki
 ## Install liquidsoap and get the service going. 
 
 The easiest way to do this is with liquidsoap docker image, as docker will then handle boot startup & logging rotation/limits
+### Docker=compose method
+Create a yaml for docker-compose, with a container for each stream you run, here is an example of a 3 stream config:
+```
+# chown 10000:10001 /var/run/liquidsoap/ (create if doesnt exist, this is the liquidsoap uid:gid inside docker container)
+version: '3.3'
+services:
+    stream0:
+        command:
+            - /etc/liquidsoap/stream0.liq
+        restart: always
+        logging:
+            options: 
+                {'max-size':'5m', 'max-file':'5'}
+        volumes:
+            - '/root/radio/media:/app/media'
+            - '/root/radio/streams:/etc/liquidsoap'
+            - '/var/run/liquidsoap:/var/run/liquidsoap'
+        image: 'savonet/liquidsoap:v2.0.3'
+        container_name: stream0
+    stream1:
+        command:
+            - /etc/liquidsoap/stream1.liq
+        restart: always
+        logging:
+            options: 
+                {'max-size':'5m', 'max-file':'5'}
+        volumes:
+            - '/root/radio/media:/app/media'
+            - '/root/radio/streams:/etc/liquidsoap'
+            - '/var/run/liquidsoap:/var/run/liquidsoap'
+        image: 'savonet/liquidsoap:v2.0.3'
+        container_name: stream1
+    stream2:
+        command:
+            - /etc/liquidsoap/stream2.liq
+        restart: always
+        logging:
+            options: 
+                {'max-size':'5m', 'max-file':'5'}
+        volumes:
+            - '/root/radio/media:/app/media'
+            - '/root/radio/streams:/etc/liquidsoap'
+            - '/var/run/liquidsoap:/var/run/liquidsoap'
+        image: 'savonet/liquidsoap:v2.0.3'
+        container_name: stream2
+```
+You must then chown 10000:10001 /var/run/liquidsoap/ , (create if doesnt exist), this is the liquidsoap uid:gid inside docker container)
 
 ### Old install method
 ```
