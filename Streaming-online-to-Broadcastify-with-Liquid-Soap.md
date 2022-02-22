@@ -57,25 +57,29 @@ Note the command section for each stream, this is the liquidsoap config file tha
 
 You must then chown 10000:10001 /var/run/liquidsoap/ , (create if doesnt exist), this is the liquidsoap uid:gid inside docker container)
 
-## Stream Setup
+To then start (once configs are setup below) use
+`docker-compose -f liquidsoap.yaml up`
+This will download the docker image, created the container, set it autostart and run it with the terminal attached. ctrl+c will stop the container but it will start automatically on next boot. added `-d` will start it detached to terminal in the background. as well as up, command there is stop, start and down
+
+## Stream config setup
 
 I run multiple streams, so I put the common code in a file called stream.inc and then put the individual settings for each in a .liq file and include stream.inc from each.
 
 Here is my stream.inc
 ```
-set("tag.encodings",["UTF-8","ISO-8859-1"])
 
 # Configure Logging
-set("log.stdout",false)
-set("log.file",true)
-set("log.file.path","<syslogdir>/<script>-#{STREAMID}.log")
-set("log.level",3) # 5 debug
+log.stdout.set(true) #log to console, if runninng in docker, docker will save to file as well
+log.file.set(false) 
+log.file.path.set("<syslogdir>/<script>-#{STREAMID}.log") #generally /var/run/liquidsoap/
+log.level.set(4)
 
 # create a socket to send commands to this instance of liquidsoap
-set("server.socket",true)
-set("server.socket.path","<sysrundir>/#{STREAMID}.sock")
-set("server.socket.permissions",511)
-silence = blank(duration=1.) # Create a 1 second silence period - can be reduced down to 0.1 if desired - but not recommended. 
+settings.server.socket.set(true)
+settings.server.socket.path.set("<sysrundir>/#{STREAMID}.sock")
+
+# This creates a 1 second silence period generated programmatically (no disk reads)
+silence = blank(duration=1.)
 
 recorder_queue = request.queue()
 recorder_queue = server.insert_metadata(id="S4",recorder_queue)
@@ -83,7 +87,10 @@ recorder_queue = server.insert_metadata(id="S4",recorder_queue)
 # If there is anything in the queue, play it.  If not, play the silence defined above repeatedly:
 stream = fallback(track_sensitive=false, [recorder_queue, silence])
 
-output.icecast(%mp3(stereo=false, bitrate=16, samplerate=22050), host=HOST, port=80, password=PASSWORD, genre="Scanner", description="Scanner audio", mount=MOUNT, name=NAME, user="source", stream)
+output.icecast( %mp3(stereo=false, bitrate=16, samplerate=22050),
+  host=HOST, port=80, password=PASSWORD, genre="Scanner",
+  description="Scanner audio", mount=MOUNT,  name=NAME, user="source", stream)
+
 ```
 
 ...and then stream0.liq
