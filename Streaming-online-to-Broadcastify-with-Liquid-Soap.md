@@ -9,7 +9,7 @@ The easiest way to do this is with liquidsoap docker image, as docker will then 
 Create a yaml for docker-compose, with a container for each stream you run, here is an example of a 3 stream config:
 
 ```
-#liquidsoap.yaml
+# liquidsoap.yaml
 # chown 10000:10001 /var/run/liquidsoap/ (create if doesnt exist, this is the liquidsoap uid:gid inside docker container)
 version: '3.3'
 services:
@@ -53,7 +53,10 @@ services:
         image: 'savonet/liquidsoap:v2.0.3'
         container_name: stream2
 ```
+Note the command section for each stream, this is the liquidsoap config file that is run for each stream config below, and in this case located in /root/radio/streams on the host.
+
 You must then chown 10000:10001 /var/run/liquidsoap/ , (create if doesnt exist), this is the liquidsoap uid:gid inside docker container)
+
 
 ### Old install method
 ```
