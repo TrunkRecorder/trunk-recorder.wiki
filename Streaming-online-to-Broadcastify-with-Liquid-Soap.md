@@ -112,19 +112,25 @@ Change `audioX` under `HOST` to the audio server ID. `audio1`, `audio2`, etc.
 
 Trunk recorder sound files are queued by using the `uploadScript` setting that is run at the completion of each recording per each system. Here is my python3 script that determines which stream to send a recording to and adds it to the specific liquid soap queue via a socket communication. Your logic for which stream to send it too will be based and your own setup and needs. Mine uses a txt file with one talkgroup id per line called TALKGROUP.list which acts as a whitelist to send those calls to STREAM0 from SYSTEM_NAME, and anything not in that list goes into STREAMID1. And everything from the other system I monitor goes into STREAM2. There is also some logic to determine if to delete the wav file or not, as during testing I keep some recordings for review later. Details about the recording passed to this script, from trunk recorder, are available in filepath, or by parsing the associated JSON file at jsonpath (this example does not but the variable is there). These can be used to work out what to do with it and potentially passed onto broadcastify as meta tags if you want.
 
-```python
+```
 #!/usr/bin/python3
+#
+#  !!! for docker trunk recorder user root to run/execute this, set permissions on this file to 744
+#
 import socket
 import sys
 import os
 import time
-import shutil
+import re
 
 filepath = sys.argv[1]
 filename = os.path.basename(filepath)
 jsonpath = os.path.splitext(filepath)[0] + ".json"
 a = filename.split('-')
-tg,other= a[0],a[1]
+talkgroup = a[0]
+other = a[1].split('_')
+start = other[0]
+frequency = other[1]
 
 
 # Create a UDS socket
@@ -157,17 +163,17 @@ except socket.error as msg:
 
 try:
     # Send data
-    message = 'queue.push {0}\n\r'.format(filepath)
-   # print("message: {0}".format(message))
-   # print('sending "%s"' % message)
+
+    message = 'request.queue_0.push {0}\n\r'.format(filepath) #was queue.push LS < 2
+    print('sending "%s"' % message)
     sock.sendall(message.encode())
 
-    amount_received = 0
-    amount_expected = len(message)
-    
-    data = sock.recv(16)
-    amount_received += len(data)
-   # print('received "%s"' % data)
+# useful for debugging by print liquidsoap socket response messages
+#    while True:
+#        data = sock.recv(16)
+#        if (re.search('END', data.decode())):
+#           break
+#        print(data.decode())
 
 finally:
     print('closing socket')
