@@ -16,6 +16,7 @@ ln -s /etc/munin/apache24.conf /etc/apache2/conf-enabled/munin.conf
 restart apache
 open http://device_ip/munin in browser
 ```
+Munin comes default with a bunch of plugins installed & enabled, so you should get graphs generated within 5-10mins, plugins/graphs can be toggled with symlinks in /etc/munin/plugins/ followed be a service restart.
 
 # Munin Trunk Recorder call activity plugin
 It works simply by using uploadScript setting to touch an empty file in a chosen folder for each call, then each 5 mins when munin calls this plugin it counts the files in folder to get count of calls in that time, and then deletes all the files. This number is reported in graph.
