@@ -143,7 +143,7 @@ if 'SYSTEM_NAME' in filepath:
     with open('TALKGROUPS.list') as file:
         talkgroups= file.readlines()
 
-    if tg in talkgroups:
+    if talkgroup in talkgroups:
         server_address = '/var/run/liquidsoap/STREAMID0.sock'
         delete = False
     else:
