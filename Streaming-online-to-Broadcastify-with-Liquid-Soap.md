@@ -6,8 +6,8 @@ Based off the following guide: [Broadcastify Legacy via Liquidsoap](https://wiki
 
 The easiest way to do this is with liquidsoap docker image, as docker will then handle boot startup & logging rotation/limits
 
-```
 ### Old install method
+```
 
 This can be accomplished by doing `apt install liquidsoap` - if you run a non-apt flavor of linux, you can search for `liquidsoap` and it'll show up.
 
