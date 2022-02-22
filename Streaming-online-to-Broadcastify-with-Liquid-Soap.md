@@ -112,7 +112,8 @@ Change `audioX` under `HOST` to the audio server ID. `audio1`, `audio2`, etc.
 
 ## Stream Use
 
-Trunk recorder sound files are queued by using the `uploadScript` setting that is run at the completion of each recording per each system. Here is my python3 script that determines which stream to send a recording to and adds it to the specific liquid soap queue via a socket communication. Your logic for which stream to send it too will be based and your own setup and needs. Mine uses a txt file with one talkgroup id per line called TALKGROUP.list which acts as a whitelist to send those calls to STREAM0 from SYSTEM_NAME, and anything not in that list goes into STREAMID1. And everything from the other system I monitor goes into STREAM2. There is also some logic to determine if to delete the wav file or not, as during testing I keep some recordings for review later. Details about the recording passed to this script, from trunk recorder, are available in filepath, or by parsing the associated JSON file at jsonpath (this example does not but the variable is there). These can be used to work out what to do with it and potentially passed onto broadcastify as meta tags if you want.
+Trunk recorder sound files are queued by using the `uploadScript` setting that is run at the completion of each recording per each system. Here is my python3 script that determines which stream to send a recording to and adds it to the specific liquid soap queue via a socket communication. Your logic for which stream to send it too will be based and your own setup and needs. Mine uses a txt file with one talkgroup id per line called TALKGROUP.list which acts as a whitelist to send those calls to STREAM0 from SYSTEM_NAME, and anything not in that list goes into STREAMID1. And everything from the other system I monitor goes into STREAM2. There is also some logic to determine if to delete the wav file or not, as during testing I keep some recordings for review later. Details about the recording passed to this script, from trunk recorder, are available in the JSON file data at jsonData. These can be used to work out which stream to send it to. 
+Meta tags while possible are not used in this example, but maybe one day.
 
 ```
 #!/usr/bin/python3
@@ -124,15 +125,14 @@ import sys
 import os
 import time
 import re
+import json
 
 filepath = sys.argv[1]
-filename = os.path.basename(filepath)
 jsonpath = os.path.splitext(filepath)[0] + ".json"
-a = filename.split('-')
-talkgroup = a[0]
-other = a[1].split('_')
-start = other[0]
-frequency = other[1]
+
+with open(jsonpath, 'r') as f:
+  jsonData = json.load(f)
+talkgroup = jsonData['talkgroup']
 
 
 # Create a UDS socket
