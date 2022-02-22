@@ -10,8 +10,8 @@ You should also and likely will automatically check the output recordings as the
 
 Here are some rough notes from getting munin working under debian,
 
-install munin and apache2 packages
 ```
+install munin and apache2 packages
 ln -s /etc/munin/apache24.conf /etc/apache2/conf-enabled/munin.conf
 restart apache
 open http://device_ip/munin in browser
