@@ -115,7 +115,7 @@ Trunk recorder sound files are queued by using the `uploadScript` setting that i
 ```
 #!/usr/bin/python3
 #
-#  !!! for docker trunk recorder user root to run/execute this, set permissions on this file to 744
+# for docker trunk recorder user root to run/execute this, set permissions on this file to 744
 #
 import socket
 import sys
