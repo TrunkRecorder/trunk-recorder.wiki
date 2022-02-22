@@ -145,12 +145,12 @@ if 'SYSTEM_NAME' in filepath:
 
     if talkgroup in talkgroups:
         server_address = '/var/run/liquidsoap/STREAMID0.sock'
-        delete = False
+        #delete = False
     else:
         server_address = '/var/run/liquidsoap/STREAMID1.sock'
 else:
     server_address = '/var/run/liquidsoap/STREAMID2.sock'
-    delete = False
+    #delete = False
 
 print ('connecting to %s' % server_address)
 
