@@ -69,7 +69,7 @@ Here is my stream.inc
 ```
 
 # Configure Logging
-log.stdout.set(true) #log to console, if runninng in docker, docker will save to file as well
+log.stdout.set(true) #log to console, if running in docker, docker will save to file as well
 log.file.set(false) 
 log.file.path.set("<syslogdir>/<script>-#{STREAMID}.log") #generally /var/run/liquidsoap/
 log.level.set(4)
