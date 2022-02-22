@@ -20,6 +20,10 @@ open http://device_ip/munin in browser
 # Munin Trunk Recorder call activity plugin
 It works simply by using uploadScript setting to touch an empty file in a chosen folder for each call, then each 5 mins when munin calls this plugin it counts the files in folder to get count of calls in that time, and then deletes all the files. This number is reported in graph.
 
+Create the following file and symlink it eg
+
+`ln -s /root/radio/trunkrecorder-munin.py /etc/munin/plugins/trunk`
+
 ```
 #!/usr/bin/env python3
 import os
