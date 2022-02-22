@@ -5,7 +5,7 @@ Based off the following guide: [Broadcastify Legacy via Liquidsoap](https://wiki
 ## Install liquidsoap and get the service going. 
 
 The easiest way to do this is with liquidsoap docker image, as docker will then handle boot startup & logging rotation/limits
-### Docker=compose method
+### Docker-compose method
 Create a yaml for docker-compose, with a container for each stream you run, here is an example of a 3 stream config:
 ```
 # chown 10000:10001 /var/run/liquidsoap/ (create if doesnt exist, this is the liquidsoap uid:gid inside docker container)
