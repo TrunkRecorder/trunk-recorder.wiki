@@ -93,7 +93,7 @@ output.icecast( %mp3(stereo=false, bitrate=16, samplerate=22050),
 
 ```
 
-...and then stream0.liq
+...and then stream0.liq, stream1.liq, stream2.liq, streamX.liq
 
 ```
 #!/usr/bin/liquidsoap
