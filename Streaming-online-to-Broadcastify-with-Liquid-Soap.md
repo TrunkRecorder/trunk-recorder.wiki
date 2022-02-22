@@ -129,6 +129,7 @@ import json
 
 filepath = sys.argv[1]
 jsonpath = os.path.splitext(filepath)[0] + ".json"
+#while tr v4+ does pass json path as arg, will still generate it this way for v3 compat
 
 with open(jsonpath, 'r') as f:
   jsonData = json.load(f)
