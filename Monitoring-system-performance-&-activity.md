@@ -21,12 +21,11 @@ Munin comes default with a bunch of plugins installed & enabled, so you should g
 # Munin Trunk Recorder call activity plugin
 It works simply by using uploadScript setting to touch an empty file in a chosen folder for each call, then each 5 mins when munin calls this plugin it counts the files in folder to get count of calls in that time, and then deletes all the files. This number is reported in graph.
 
-Create the following file and symlink it eg
-
-`ln -s /root/radio/trunkrecorder-munin.py /etc/munin/plugins/trunk`
+Create the following file and symlink it
 
 ```
 #!/usr/bin/env python3
+#/usr/share/munin/plugins/trunkrecorder-munin.py
 import os
 import sys
 import datetime
@@ -54,6 +53,10 @@ for filename in os.listdir(logDir):
 
 print("trunk.value " + str(count))
 ```
+
+`ln -s /usr/share/munin/plugins/trunkrecorder-munin.py /etc/munin/plugins/`
+
+
 
 Here is the python code that must be called by uploadScript feature of trunk recorder, either add it to your existing python script or add one
 
