@@ -57,20 +57,6 @@ Note the command section for each stream, this is the liquidsoap config file tha
 
 You must then chown 10000:10001 /var/run/liquidsoap/ , (create if doesnt exist), this is the liquidsoap uid:gid inside docker container)
 
-
-### Old install method
-```
-
-This can be accomplished by doing `apt install liquidsoap` - if you run a non-apt flavor of linux, you can search for `liquidsoap` and it'll show up.
-
-* Note: In Debian >= 10.0 a init startup script does not seem to be included by default. Liquid soap provides a script to set this up, but i didn't have great luck with it instead of resorting to getting the old Debian 9 `/etc/init.d/` script and using that. https://github.com/savonet/liquidsoap-daemon/
-
-Once running it will look for `*.liq` files in `/etc/liquidsoap` as to what it should do on startup. You can either put your config files there, or symlink them there, or symlink `/etc/liquidsoap` to somewhere else where you keep your scripts.
-
-```
-
-Note that once liquid soap is running a config and connected to broadcastify your stream will appear as online, **regardless of whether trunk-recorder is running** and sending anything to liquid soap or not.
-
 ## Stream Setup
 
 I run multiple streams, so I put the common code in a file called stream.inc and then put the individual settings for each in a .liq file and include stream.inc from each.
@@ -189,3 +175,5 @@ finally:
         os.remove(jsonpath)
 
 ```
+
+Note that once liquid soap is running a config and connected to broadcastify your stream will appear as online, **regardless of whether trunk-recorder is running** and sending anything to liquid soap or not.
