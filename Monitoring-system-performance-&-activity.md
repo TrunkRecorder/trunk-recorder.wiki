@@ -54,3 +54,21 @@ for filename in os.listdir(logDir):
 
 print("trunk.value " + str(count))
 ```
+
+Here is the python code that must be called by uploadScript feature of trunk recorder, either add it to your existing python script or add one
+
+
+```
+##############################
+#log for munin
+
+logDir = '/app/munin'
+#must exist and be outside /home for munin unless cautiously change ProtectHome setting in systemd service file
+#also munin user must have write access to it, or adding a setting in /etc/munin/plugin-conf.d/munin-node to match.
+
+#touch file for later counting    
+os.close(os.open(logDir+'/'+os.path.splitext(os.path.basename(sys.argv[1]))[0], os.O_CREAT))
+
+#log for munin
+###############################
+```
