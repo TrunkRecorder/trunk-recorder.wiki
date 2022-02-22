@@ -2,11 +2,18 @@ LiquidSoap can run multiple streams, maintain queues of *.wav or *.mp3 files; ht
 
 Based off the following guide: [Broadcastify Legacy via Liquidsoap](https://wiki.radioreference.com/index.php/Streaming_with_Trunk_Recorder_and_Liquidsoap#How_do_we_stream_it.3F)
 
-Install liquidsoap and get the service going. This can be accomplished by doing `apt install liquidsoap` - if you run a non-apt flavor of linux, you can search for `liquidsoap` and it'll show up.
+Install liquidsoap and get the service going. 
+
+The easiest way to do this is with liquidsoap docker image, as docker will then handle boot startup & logging rotation/limits
+
+```
+Old install method
+This can be accomplished by doing `apt install liquidsoap` - if you run a non-apt flavor of linux, you can search for `liquidsoap` and it'll show up.
 
 * Note: In Debian >= 10.0 a init startup script does not seem to be included by default. Liquid soap provides a script to set this up, but i didn't have great luck with it instead of resorting to getting the old Debian 9 `/etc/init.d/` script and using that. https://github.com/savonet/liquidsoap-daemon/
 
 Once running it will look for `*.liq` files in `/etc/liquidsoap` as to what it should do on startup. You can either put your config files there, or symlink them there, or symlink `/etc/liquidsoap` to somewhere else where you keep your scripts.
+```
 
 Note that once liquid soap is running a config and connected to broadcastify your stream will appear as online, **regardless of whether trunk-recorder is running** and sending anything to liquid soap or not.
 
