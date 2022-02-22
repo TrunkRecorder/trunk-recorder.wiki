@@ -54,9 +54,9 @@ for filename in os.listdir(logDir):
 print("trunk.value " + str(count))
 ```
 
-`ln -s /usr/share/munin/plugins/trunkrecorder-munin.py /etc/munin/plugins/`
+```ln -s /usr/share/munin/plugins/trunkrecorder-munin.py /etc/munin/plugins/```
 restart munin
-` /etc/init.d/munin-node restart`
+```/etc/init.d/munin-node restart```
 to see if plugin enabled run:
 `munin-node-configure`
 to test run plugin to see if working:
