@@ -59,7 +59,10 @@ services:
         image: 'savonet/liquidsoap:v2.0.3'
         container_name: stream2
 ```
+
 Note the command section for each stream, this is the liquidsoap config file that is run for each stream config below, and in this case located in /root/radio/streams on the host.
+
+Add '/var/lib/liquidsoap:/var/lib/liquidsoap' volume to your trunk recorder docker config, for them to share.
 
 You must then chown 10000:10001 /var/lib/liquidsoap/ , (create if doesnt exist), this is the liquidsoap uid:gid inside docker container)
 
