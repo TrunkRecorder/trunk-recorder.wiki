@@ -19,7 +19,7 @@ Welcome to the Trunk Recorder Wiki! Please use the sidebar for guided installati
 
 ## Running
 * [Running Trunk-Recorder](Running-Trunk-Recorder)
-* [Monitoring system performance](Monitoring-system-performance)
+* [Monitoring system performance, activity & email alerts](Monitoring-system-performance,-activity-&-email-alerts)
 * [statusServer web sockets python example](https://github.com/robotastic/trunk-recorder/wiki/statusServer-web-sockets-python-example)
 
 ## Playback & Sharing
