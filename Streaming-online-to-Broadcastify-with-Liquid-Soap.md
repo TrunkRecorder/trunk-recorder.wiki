@@ -60,7 +60,7 @@ services:
 ```
 Note the command section for each stream, this is the liquidsoap config file that is run for each stream config below, and in this case located in /root/radio/streams on the host.
 
-You must then chown 10000:10001 /var/run/liquidsoap/ , (create if doesnt exist), this is the liquidsoap uid:gid inside docker container)
+You must then chown 10000:10001 /var/lib/liquidsoap/ , (create if doesnt exist), this is the liquidsoap uid:gid inside docker container)
 
 To then start (once configs are setup below) use
 `docker-compose -f liquidsoap.yaml up`
