@@ -24,9 +24,8 @@ rundir  /var/run/munin
 #
 tmpldir	/etc/munin/templates
 ```
-
+restart munin
 ```
-install munin and apache2 packages
 ln -s /etc/munin/apache24.conf /etc/apache2/conf-enabled/munin.conf
 restart apache
 open http://device_ip/munin in browser
