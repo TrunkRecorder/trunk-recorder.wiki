@@ -11,47 +11,50 @@ The easiest way to do this is with liquidsoap docker image, as docker will then 
 Create a yaml for docker-compose, with a container for each stream you run, here is an example of a 3 stream config:
 
 ```
-# liquidsoap.yaml
-# chown 10000:10001 /var/run/liquidsoap/ (create if doesnt exist, this is the liquidsoap uid:gid inside docker container)
+# chown 10000:10001 /var/lib/liquidsoap (create if doesnt exist, this is the liquidsoap uid:gid inside docker container)
+# could not be default location for sockets /var/run/liquisoap as it is not persistent so ownership changes are lost
 version: '3.3'
 services:
     stream0:
         command:
             - /etc/liquidsoap/stream0.liq
         restart: always
+        privileged: true        
         logging:
             options: 
                 {'max-size':'5m', 'max-file':'5'}
         volumes:
             - '/root/radio/media:/app/media'
             - '/root/radio/streams:/etc/liquidsoap'
-            - '/var/run/liquidsoap:/var/run/liquidsoap'
+            - '/var/lib/liquidsoap:/var/lib/liquidsoap'
         image: 'savonet/liquidsoap:v2.0.3'
         container_name: stream0
     stream1:
         command:
             - /etc/liquidsoap/stream1.liq
         restart: always
+        privileged: true        
         logging:
             options: 
                 {'max-size':'5m', 'max-file':'5'}
         volumes:
             - '/root/radio/media:/app/media'
             - '/root/radio/streams:/etc/liquidsoap'
-            - '/var/run/liquidsoap:/var/run/liquidsoap'
+            - '/var/lib/liquidsoap:/var/lib/liquidsoap'
         image: 'savonet/liquidsoap:v2.0.3'
         container_name: stream1
     stream2:
         command:
             - /etc/liquidsoap/stream2.liq
         restart: always
+        privileged: true        
         logging:
             options: 
                 {'max-size':'5m', 'max-file':'5'}
         volumes:
             - '/root/radio/media:/app/media'
             - '/root/radio/streams:/etc/liquidsoap'
-            - '/var/run/liquidsoap:/var/run/liquidsoap'
+            - '/var/lib/liquidsoap:/var/lib/liquidsoap'
         image: 'savonet/liquidsoap:v2.0.3'
         container_name: stream2
 ```
@@ -78,7 +81,9 @@ log.level.set(4)
 
 # create a socket to send commands to this instance of liquidsoap
 settings.server.socket.set(true)
-settings.server.socket.path.set("<sysrundir>/#{STREAMID}.sock")
+settings.server.socket.path.set("/var/lib/liquidsoap/#{STREAMID}.sock")
+# chown 10000:10001 /var/lib/liquidsoap (create if doesnt exist, this is the liquidsoap uid:gid inside docker container)
+# could not be default location for sockets /var/run/liquisoap as it is not persistent so ownership changes are lost
 
 # This creates a 1 second silence period generated programmatically (no disk reads)
 silence = blank(duration=1.)
