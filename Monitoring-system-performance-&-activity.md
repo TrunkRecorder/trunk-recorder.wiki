@@ -103,3 +103,9 @@ Edit /etc/munin/munin.conf :
 ```
 contact.email.command swaks --to destination@email.com --from source@email.com --header 'Subject: Munin-notification for ${var:plugin}' --body 'Current value of ${var:label} is ${var:value}' --server smtp.server.com.au:587 --auth LOGIN --auth-user "source@email.com" --auth-password "password" -tls
 ```
+
+the alerts levels by default are set in the plugin file eg
+```
+print('trunk.critical 1:') #alert if falls to 0 to warn me that something likely broke
+```
+more details http://guide.munin-monitoring.org/en/latest/tutorial/alert.html
