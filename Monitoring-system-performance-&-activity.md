@@ -98,3 +98,8 @@ You must also add the following mount to your trunk recorder docker container if
 - '/var/log/munin:/var/log/munin'
 ```
 
+Munin can optionally have alarms set that can trigger for example an email. I use swaks package to send the mail via a smtp account i have.
+Edit /etc/munin/munin.conf :
+```
+contact.email.command swaks --to destination@email.com --from source@email.com --header 'Subject: Munin-notification for ${var:plugin}' --body 'Current value of ${var:label} is ${var:value}' --server smtp.server.com.au:587 --auth LOGIN --auth-user "source@email.com" --auth-password "password" -tls
+```
