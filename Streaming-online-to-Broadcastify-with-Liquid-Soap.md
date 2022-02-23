@@ -13,6 +13,7 @@ Create a yaml for docker-compose, with a container for each stream you run, here
 ```
 # chown 10000:10001 /var/lib/liquidsoap (create if doesnt exist, this is the liquidsoap uid:gid inside docker container)
 # could not be default location for sockets /var/run/liquisoap as it is not persistent so ownership changes are lost
+# also add '/var/lib/liquidsoap:/var/lib/liquidsoap' volume to your trunk recorder docker config, for them to share
 version: '3.3'
 services:
     stream0:
