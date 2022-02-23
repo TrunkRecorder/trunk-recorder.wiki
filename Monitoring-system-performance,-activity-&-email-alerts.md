@@ -127,5 +127,7 @@ I found the following command to send a test mail on demand:
 su - munin --shell=/bin/bash -c "/usr/share/munin/munin-limits --contact email --force"
 ```
 more details:
+
 http://guide.munin-monitoring.org/en/latest/tutorial/alert.html
+
 http://guide.munin-monitoring.org/en/latest/reference/plugin.html#fieldname-critical
