@@ -93,7 +93,7 @@ os.close(os.open(logDir+'/'+os.path.splitext(os.path.basename(sys.argv[1]))[0], 
 #log for munin
 ###############################
 ```
-You must also add the following mount to your docker container if using docker so the created files end up on the host and not just in the container:   
+You must also add the following mount to your trunk recorder docker container if using docker so the created files end up on the host and not just in the container:   
 ```         
 - '/var/log/munin:/var/log/munin'
 ```
