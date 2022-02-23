@@ -76,7 +76,7 @@ Here is my stream.inc
 # Configure Logging
 log.stdout.set(true) #log to console, if running in docker, docker will save to file as well
 log.file.set(false) 
-log.file.path.set("<syslogdir>/<script>-#{STREAMID}.log") #generally /var/run/liquidsoap/
+log.file.path.set("<syslogdir>/<script>-#{STREAMID}.log")
 log.level.set(4)
 
 # create a socket to send commands to this instance of liquidsoap
@@ -152,12 +152,12 @@ if 'SYSTEM_NAME' in filepath:
         talkgroups= file.readlines()
 
     if talkgroup in talkgroups:
-        server_address = '/var/run/liquidsoap/STREAMID0.sock'
+        server_address = '/var/lib/liquidsoap/STREAMID0.sock'
         #delete = False
     else:
-        server_address = '/var/run/liquidsoap/STREAMID1.sock'
+        server_address = '/var/lib/liquidsoap/STREAMID1.sock'
 else:
-    server_address = '/var/run/liquidsoap/STREAMID2.sock'
+    server_address = '/var/lib/liquidsoap/STREAMID2.sock'
     #delete = False
 
 print ('connecting to %s' % server_address)
