@@ -10,6 +10,21 @@ You should also and likely will automatically check the output recordings as the
 
 Here are some rough notes from getting munin working under debian,
 
+
+install munin and apache2 packages
+
+edit /etc/munin/munin.conf uncommenting the following line at top to enable web content generation
+```
+dbdir	/var/lib/munin
+htmldir /var/cache/munin/www
+logdir /var/log/munin
+rundir  /var/run/munin
+
+# Where to look for the HTML templates
+#
+tmpldir	/etc/munin/templates
+```
+
 ```
 install munin and apache2 packages
 ln -s /etc/munin/apache24.conf /etc/apache2/conf-enabled/munin.conf
