@@ -31,7 +31,7 @@ import sys
 import datetime
 
 timeSpan = 5 #minutes
-logDir = '/root/radio/munin'
+logDir = '/var/log/munin/trunkrecorder-munin'
 
 
 if('config' in sys.argv):
@@ -56,6 +56,14 @@ print("trunk.value " + str(count))
 
 `ln -s /usr/share/munin/plugins/trunkrecorder-munin.py /etc/munin/plugins/`
 
+then add the following to bottom of /etc/munin/plugin-conf.d/munin-node
+
+```
+[trunkrecorder-munin.py]
+user root
+group root
+```
+
 restart munin
 
 `/etc/init.d/munin-node restart`
@@ -75,7 +83,7 @@ Here is the python code that must be called by uploadScript feature of trunk rec
 ##############################
 #log for munin
 
-logDir = '/app/munin'
+logDir = '/var/log/munin/trunkrecorder-munin'
 #must exist and be outside /home for munin unless cautiously change ProtectHome setting in systemd service file
 #also munin user must have write access to it, or adding a setting in /etc/munin/plugin-conf.d/munin-node to match.
 
@@ -85,3 +93,8 @@ os.close(os.open(logDir+'/'+os.path.splitext(os.path.basename(sys.argv[1]))[0], 
 #log for munin
 ###############################
 ```
+You must also add the following mount to your docker container if using docker so the created files end up on the host and not just in the container:   
+```         
+- '/var/log/munin:/var/log/munin'
+```
+
