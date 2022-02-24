@@ -79,6 +79,10 @@ print("trunk.value " + str(count))
 
 ```
 
+`ln -s /usr/share/munin/plugins/trunkrecorder-munin.py /etc/munin/plugins/`
+
+then add the following to bottom of /etc/munin/plugin-conf.d/munin-node
+
 ```
 [trunkrecorder-munin.py]
 user root
