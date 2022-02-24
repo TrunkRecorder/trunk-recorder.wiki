@@ -47,6 +47,7 @@ import json
 import time
 
 timeSpan = 3600 #seconds, call rate per
+title = "Calls/Hour"
 logDir = '/var/log/munin/trunkrecorder-munin'
 
 if('config' in sys.argv):
@@ -54,7 +55,7 @@ if('config' in sys.argv):
 	print('graph_vlabel Call Count')
 	print('graph_printf %.0lf' )	
 	print('graph_category trunkrecorder')
-	print('trunk.label All Calls')
+	print('trunk.label '+title)
 	print('trunk.type GAUGE')
 	print('trunk.draw AREA')	
 	print('trunk.critical 1:') #alert if falls to 0, email config must be setup too
