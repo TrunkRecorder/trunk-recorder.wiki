@@ -77,7 +77,7 @@ for filename in os.listdir(logDir):
 
 print("trunk.value " + str(count))
 
-
+```
 
 ```
 [trunkrecorder-munin.py]
