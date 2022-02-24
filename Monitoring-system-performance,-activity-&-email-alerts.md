@@ -43,34 +43,41 @@ Create the following file and symlink it
 import os
 import sys
 import datetime
+import json
+import time
 
-timeSpan = 5 #minutes
+timeSpan = 3600 #seconds, call rate per
 logDir = '/var/log/munin/trunkrecorder-munin'
-
 
 if('config' in sys.argv):
 	print('graph_title Trunk Recorder Calls')
 	print('graph_vlabel Call Count')
 	print('graph_printf %.0lf' )	
-	print('graph_category Trunk')
+	print('graph_category trunkrecorder')
 	print('trunk.label All Calls')
-	print('trunk.draw AREA')
-	print('trunk.critical 1:') #alert if falls to 0
+	print('trunk.type GAUGE')
+	print('trunk.draw AREA')	
+	print('trunk.critical 1:') #alert if falls to 0, email config must be setup too
 
 	sys.exit()
 
 
 count = 0
 for filename in os.listdir(logDir):
-	count+=1
-	os.remove(logDir+'/'+filename)
+	jsonpath = logDir+'/'+filename
+	with open(jsonpath, 'r') as f:
+	  jsonData = json.load(f)
+	talkgroup = jsonData['talkgroup']
+	
+	if(time.time() - jsonData['start_time'] > timeSpan): #1 hour (calls per hour)
+		os.remove(jsonpath)
+	else:
+		count+=1
+
 
 print("trunk.value " + str(count))
-```
 
-`ln -s /usr/share/munin/plugins/trunkrecorder-munin.py /etc/munin/plugins/`
 
-then add the following to bottom of /etc/munin/plugin-conf.d/munin-node
 
 ```
 [trunkrecorder-munin.py]
