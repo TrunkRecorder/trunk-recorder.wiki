@@ -1,6 +1,6 @@
 statusServer settings configures Trunk Recorder to send status messages regularly and on events to a server for processing/output.
 
-It uses the websockets protocol, and is in the following json format https://github.com/robotastic/trunk-recorder/blob/master/STATUS-JSON.md
+It uses the websockets protocol, and is in the following json format https://github.com/robotastic/trunk-recorder/blob/master/docs/notes/STATUS-JSON.md
 
 Here is a simple python script example that simple print the messages received from trunk recorder. From here you can do what ever you need with the data.
 
