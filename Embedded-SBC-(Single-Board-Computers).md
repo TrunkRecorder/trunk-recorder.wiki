@@ -4,7 +4,7 @@ These can optionally be run with no monitor (headless) with remote control via s
 
 The 2 most popular, affordable and commonly available and used models are Raspberry Pi 3 and 4. Featuring quad core cpu running between 1.2ghz and 1.5ghz.
 
-The main draw back with this is that trunk recorder and sdr can be very cpu intensive, particularly so as your tuned bandwidth and number of recorders increases, so you need to monitor your system once setup to check it is not being overloaded and dropping data. [[FAQ#i-am-seeing-a-lot-of-0000s-or-oooos-in-my-console]] & [[Monitoring-system-performance,-activity-&-email-alerts]]
+The main draw back with this is that trunk recorder and sdr can be very cpu intensive, particularly so as your tuned bandwidth and number of recorders increases, so you need to monitor your system once setup to check it is not being overloaded and dropping data. [[FAQ#i-am-seeing-a-lot-of-0000s-or-oooos-in-my-console]] & [Monitoring system performance, activity & email alerts](https://github.com/robotastic/trunk-recorder/wiki/Monitoring-system-performance,-activity-&-email-alerts)
 
 I have successfully run a pi3 with up to 2Mhz bandwidth and 6 recorders, but more comfortably 1.5mhz and 4 recorders, while also running several liquidsoap streams, but i suspect how you go will also be relative to how active your sources are. While I have not tried the performance of pi4 looking at its specs and cpu benchmarks, its not a huge upgrade.
 
