@@ -129,6 +129,8 @@ import re
 import json
 import shutil
 
+delete = True #delete files after stream or not
+
 filepath = sys.argv[1]
 jsonpath = os.path.splitext(filepath)[0] + ".json"
 #while tr v4+ does pass json path as arg, will still generate it this way for v3 compat
@@ -173,7 +175,11 @@ except socket.error as msg:
 
 try:
     # Send data
-    message = 'request.queue_0.push annotate:title="{0}":tmp:{1}\n\r'.format(jsonData['talkgroup_tag'],filepath)
+    if(delete):
+        deleteString = "tmp:"
+    else:
+        deleteString = ""
+    message = 'request.queue_0.push annotate:title="{0}":{1}{2}\n\r'.format(jsonData['talkgroup_tag'],deleteString,filepath)
     #annotate: manually sets meta alpha tags from talkgroups csv and tmp: sets LS to delete after stream
     print('sending "%s"' % message.strip())
     sock.sendall(message.encode())
@@ -191,7 +197,10 @@ finally:
     sock.send(quit.encode()) #to avoid disconnect without goodbye message, though not necessary :)
     time.sleep(0.5) #to avoid disconnect without goodbye message, though not necessary :)
     sock.close()
-
+    os.remove(jsonpath)
+    if delete:
+        print('deleting files')
+        os.remove(jsonpath)
 ```
 
 Note that once liquid soap is running a config and connected to broadcastify your stream will appear as online, **regardless of whether trunk-recorder is running** and sending anything to liquid soap or not.
