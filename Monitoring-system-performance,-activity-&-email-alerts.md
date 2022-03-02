@@ -65,15 +65,16 @@ if('config' in sys.argv):
 
 count = 0
 for filename in os.listdir(logDir):
-	jsonpath = logDir+'/'+filename
-	with open(jsonpath, 'r') as f:
-	  jsonData = json.load(f)
-	talkgroup = jsonData['talkgroup']
-	
-	if(time.time() - jsonData['start_time'] > timeSpan): #1 hour (calls per hour)
-		os.remove(jsonpath)
-	else:
-		count+=1
+	if 'json' in filename:
+		jsonpath = logDir+'/'+filename
+		with open(jsonpath, 'r') as f:
+		  jsonData = json.load(f)
+		talkgroup = jsonData['talkgroup']
+		
+		if(time.time() - jsonData['start_time'] > timeSpan): #1 hour (calls per hour)
+			os.remove(jsonpath)
+		else:
+			count+=1
 
 
 print("trunk.value " + str(count))
