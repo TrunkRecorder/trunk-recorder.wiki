@@ -139,20 +139,18 @@ talkgroup = jsonData['talkgroup']
 sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
 
 # Connect the socket to the port where the server is listening
+# The following is example login to determine which stream to choose, customise as need
 
-delete = True
 if 'SYSTEM_NAME' in filepath:
     with open('TALKGROUPS.list') as file:
         talkgroups= file.readlines()
 
     if talkgroup in talkgroups:
-        server_address = '/var/lib/liquidsoap/STREAMID0.sock'
-        #delete = False
+        server_address = '/var/run/liquidsoap/STREAMID0.sock'
     else:
-        server_address = '/var/lib/liquidsoap/STREAMID1.sock'
+        server_address = '/var/run/liquidsoap/STREAMID1.sock'
 else:
-    server_address = '/var/lib/liquidsoap/STREAMID2.sock'
-    #delete = False
+    server_address = '/var/run/liquidsoap/STREAMID2.sock'
 
 print ('connecting to %s' % server_address)
 
@@ -165,8 +163,8 @@ except socket.error as msg:
 
 try:
     # Send data
-
-    message = 'request.queue_0.push {0}\n\r'.format(filepath) #was queue.push LS < 2
+    message = 'request.queue_0.push annotate:title="{0}":tmp:{1}\n\r'.format(jsonData['talkgroup_tag'],filepath)
+    #annotate: manually sets meta alpha tags from talkgroups csv and tmp: sets LS to delete after stream
     print('sending "%s"' % message.strip())
     sock.sendall(message.encode())
 
@@ -179,15 +177,10 @@ try:
 
 finally:
     print('closing socket')
-    match = 0
     quit = "exit\r\n"
     sock.send(quit.encode()) #to avoid disconnect without goodbye message, though not necessary :)
-    time.sleep(0.1) #to avoid disconnect without goodbye message, though not necessary :)
+    time.sleep(0.5) #to avoid disconnect without goodbye message, though not necessary :)
     sock.close()
-    if delete:
-        print('deleting files')
-        os.remove(filepath)
-        os.remove(jsonpath)
 
 ```
 
