@@ -127,6 +127,7 @@ import os
 import time
 import re
 import json
+import shutil
 
 filepath = sys.argv[1]
 jsonpath = os.path.splitext(filepath)[0] + ".json"
@@ -136,6 +137,14 @@ with open(jsonpath, 'r') as f:
   jsonData = json.load(f)
 talkgroup = jsonData['talkgroup']
 
+
+##############################
+#archive unknown TG json/wav for later research, check /app/media/UNKNOWN/ exists, requires import shutil
+if jsonData['talkgroup_tag'] == '-':
+    shutil.copy(filepath, '/app/media/UNKNOWN/'+ os.path.basename(filepath))#could copy, but not needed anymore as loaded in jsonData
+    shutil.copy(jsonpath, '/app/media/UNKNOWN/'+ os.path.basename(jsonpath))#could copy, but not needed anymore as loaded in jsonData
+    jsonData['talkgroup_tag'] = 'Unknown'
+##############################
 
 # Create a UDS socket
 sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
