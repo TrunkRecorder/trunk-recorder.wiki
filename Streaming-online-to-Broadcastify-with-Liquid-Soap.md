@@ -2,6 +2,8 @@ LiquidSoap can run multiple streams, maintain queues of wav, mp3, m4a etc files;
 
 (wav is all that is needed so set compressWav: false in TR v>4 as its not needed)
 
+Code below now supports alpha tag uploading, taken from the talkgroupsFile csv setting.
+
 Based off the following guide: [Broadcastify Legacy via Liquidsoap](https://wiki.radioreference.com/index.php/Streaming_with_Trunk_Recorder_and_Liquidsoap#How_do_we_stream_it.3F)
 
 ## Install liquidsoap and get the service going. 
