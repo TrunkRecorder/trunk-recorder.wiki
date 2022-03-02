@@ -116,7 +116,7 @@ if not os.path.exists(logDir):
 
 #copy json data file for processing by munin plugin
 import shutil
-shutil.copy(jsonpath, logDir+'/'+ os.path.split(jsonpath)[1])
+shutil.move(jsonpath, logDir+'/'+ os.path.split(jsonpath)[1])#could copy, but not needed anymore as loaded in jsonData
 
 #log for munin
 ###############################
