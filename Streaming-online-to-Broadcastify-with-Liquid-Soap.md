@@ -141,9 +141,8 @@ talkgroup = jsonData['talkgroup']
 ##############################
 #archive unknown TG json/wav for later research, check /app/media/UNKNOWN/ exists, requires import shutil
 if jsonData['talkgroup_tag'] == '-':
-    shutil.copy(filepath, '/app/media/UNKNOWN/'+ os.path.basename(filepath))#could copy, but not needed anymore as loaded in jsonData
-    shutil.copy(jsonpath, '/app/media/UNKNOWN/'+ os.path.basename(jsonpath))#could copy, but not needed anymore as loaded in jsonData
-    jsonData['talkgroup_tag'] = 'Unknown'
+    shutil.copy(filepath, '/app/media/UNKNOWN/'+ os.path.basename(filepath))
+    jsonData['talkgroup_tag'] = str(talkgroup)+' Unknown'
 ##############################
 
 # Create a UDS socket
