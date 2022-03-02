@@ -11,60 +11,44 @@ The easiest way to do this is with liquidsoap docker image, as docker will then 
 Create a yaml for docker-compose, with a container for each stream you run, here is an example of a 3 stream config:
 
 ```
-# chown 10000:10001 /var/lib/liquidsoap (create if doesnt exist, this is the liquidsoap uid:gid inside docker container)
-# could not be default location for sockets /var/run/liquisoap as it is not persistent so ownership changes are lost
-# also add '/var/lib/liquidsoap:/var/lib/liquidsoap' volume to your trunk recorder docker config, for them to share
+# add '/var/lib/liquidsoap:/var/lib/liquidsoap' volume to your trunk recorder docker config, for them to share
 version: '3.3'
 services:
     stream0:
+        user: root
         command:
             - /etc/liquidsoap/stream0.liq
         restart: always
         privileged: true        
         logging:
             options: 
-                {'max-size':'5m', 'max-file':'5'}
+                {'max-size':'1m', 'max-file':'5'}
         volumes:
             - '/root/radio/media:/app/media'
             - '/root/radio/streams:/etc/liquidsoap'
-            - '/var/lib/liquidsoap:/var/lib/liquidsoap'
+            - '/var/run/liquidsoap:/var/run/liquidsoap'
         image: 'savonet/liquidsoap:v2.0.3'
         container_name: stream0
     stream1:
+        user: root
         command:
             - /etc/liquidsoap/stream1.liq
         restart: always
         privileged: true        
         logging:
             options: 
-                {'max-size':'5m', 'max-file':'5'}
+                {'max-size':'1m', 'max-file':'5'}
         volumes:
             - '/root/radio/media:/app/media'
             - '/root/radio/streams:/etc/liquidsoap'
-            - '/var/lib/liquidsoap:/var/lib/liquidsoap'
+            - '/var/run/liquidsoap:/var/run/liquidsoap'
         image: 'savonet/liquidsoap:v2.0.3'
         container_name: stream1
-    stream2:
-        command:
-            - /etc/liquidsoap/stream2.liq
-        restart: always
-        privileged: true        
-        logging:
-            options: 
-                {'max-size':'5m', 'max-file':'5'}
-        volumes:
-            - '/root/radio/media:/app/media'
-            - '/root/radio/streams:/etc/liquidsoap'
-            - '/var/lib/liquidsoap:/var/lib/liquidsoap'
-        image: 'savonet/liquidsoap:v2.0.3'
-        container_name: stream2
 ```
 
 Note the command section for each stream, this is the liquidsoap config file that is run for each stream config below, and in this case located in /root/radio/streams on the host.
 
-Add '/var/lib/liquidsoap:/var/lib/liquidsoap' volume to your trunk recorder docker config, for them to share.
-
-You must then chown 10000:10001 /var/lib/liquidsoap/ , (create if doesnt exist), this is the liquidsoap uid:gid inside docker container)
+Add '/var/run/liquidsoap:/var/run/liquidsoap' volume to your trunk recorder docker config, for them to share.
 
 To then start (once configs are setup below) use
 `docker-compose -f liquidsoap.yaml up`
@@ -76,24 +60,30 @@ I run multiple streams, so I put the common code in a file called stream.inc and
 
 Here is my stream.inc
 ```
+#ok in docker and necessary as TR runs as root too
+settings.init.allow_root.set(true)
 
 # Configure Logging
 log.stdout.set(true) #log to console, if running in docker, docker will save to file as well
 log.file.set(false) 
 log.file.path.set("<syslogdir>/<script>-#{STREAMID}.log")
-log.level.set(4)
+log.level.set(2)
 
 # create a socket to send commands to this instance of liquidsoap
 settings.server.socket.set(true)
-settings.server.socket.path.set("/var/lib/liquidsoap/#{STREAMID}.sock")
-# chown 10000:10001 /var/lib/liquidsoap (create if doesnt exist, this is the liquidsoap uid:gid inside docker container)
-# could not be default location for sockets /var/run/liquisoap as it is not persistent so ownership changes are lost
+settings.server.socket.path.set("<sysrundir>/#{STREAMID}.sock")
 
 # This creates a 1 second silence period generated programmatically (no disk reads)
 silence = blank(duration=1.)
 
+def append_title(meta) =
+  [("title","Scanning...")]# Silence metadata
+end
+
+silence = map_metadata(append_title, silence)
+# This creates a 1 second silence period generated programmatically (no disk reads)
+
 recorder_queue = request.queue()
-recorder_queue = server.insert_metadata(id="S4",recorder_queue)
 
 # If there is anything in the queue, play it.  If not, play the silence defined above repeatedly:
 stream = fallback(track_sensitive=false, [recorder_queue, silence])
