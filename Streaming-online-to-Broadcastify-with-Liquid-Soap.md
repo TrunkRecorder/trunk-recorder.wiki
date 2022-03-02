@@ -13,7 +13,7 @@ The easiest way to do this is with liquidsoap docker image, as docker will then 
 Create a yaml for docker-compose, with a container for each stream you run, here is an example of a 3 stream config:
 
 ```
-# add '/var/lib/liquidsoap:/var/lib/liquidsoap' volume to your trunk recorder docker config, for them to share
+# add '/var/run/liquidsoap:/var/run/liquidsoap' volume to your trunk recorder docker config, for them to share
 version: '3.3'
 services:
     stream0:
