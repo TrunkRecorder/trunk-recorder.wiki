@@ -33,7 +33,7 @@ open http://device_ip/munin in browser
 Munin comes default with a bunch of plugins installed & enabled, so you should get graphs generated within 5-10mins, plugins/graphs can be toggled with symlinks in /etc/munin/plugins/ followed be a service restart.
 
 # Munin Trunk Recorder call activity plugin
-It works by using uploadScript setting to copy/move the json call details file to a chosen folder, then the munin plugin processes those json files for data to graph. Currently it just graphs total calls per hour rate, though the time rate is adjustable depending on you activity levels.
+It works by using uploadScript setting to copythe json call details file to a chosen folder, then the munin plugin processes those json files for data to graph. Currently it just graphs total calls per hour rate, though the time rate is adjustable depending on you activity levels.
 
 Create the following file and symlink it
 
@@ -115,9 +115,9 @@ logDir = '/var/log/munin/trunkrecorder-munin'
 if not os.path.exists(logDir):
     os.makedirs(logDir)
 
-#copy/move json data file for processing by munin plugin
+#copyjson data file for processing by munin plugin
 import shutil
-shutil.move(jsonpath, logDir+'/'+ os.path.split(jsonpath)[1])#could copy, but not needed anymore as loaded in jsonData
+shutil.copy(jsonpath, logDir+'/'+ os.path.split(jsonpath)[1])
 
 #log for munin
 ###############################
