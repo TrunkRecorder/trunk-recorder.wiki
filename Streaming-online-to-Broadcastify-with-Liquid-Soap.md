@@ -142,6 +142,7 @@ talkgroup = jsonData['talkgroup']
 
 ##############################
 #archive unknown TG json/wav for later research, check /app/media/UNKNOWN/ exists, requires import shutil
+#could just set delete = False, but its easier to check if all put in one folder
 if jsonData['talkgroup_tag'] == '-':
     shutil.copy(filepath, '/app/media/UNKNOWN/'+ os.path.basename(filepath))
     jsonData['talkgroup_tag'] = str(talkgroup)+' Unknown'
@@ -175,11 +176,11 @@ except socket.error as msg:
 
 try:
     # Send data
+    metaCommand = "annotate:title='"+jsonData['talkgroup_tag']+"':"
     if(delete):
-        deleteString = "tmp:"
-    else:
-        deleteString = ""
-    message = 'request.queue_0.push annotate:title="{0}":{1}{2}\n\r'.format(jsonData['talkgroup_tag'],deleteString,filepath)
+        deleteCommand = "tmp:"
+    
+    message = 'request.queue_0.push {0}{1}{2}\n\r'.format(metaCommand,deleteCommand,filepath)
     #annotate: manually sets meta alpha tags from talkgroups csv and tmp: sets LS to delete after stream
     print('sending "%s"' % message.strip())
     sock.sendall(message.encode())
@@ -199,7 +200,6 @@ finally:
     sock.close()
     os.remove(jsonpath)
     if delete:
-        print('deleting files')
         os.remove(jsonpath)
 ```
 
