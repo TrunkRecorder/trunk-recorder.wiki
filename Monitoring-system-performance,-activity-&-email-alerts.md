@@ -30,16 +30,16 @@ ln -s /etc/munin/apache24.conf /etc/apache2/conf-enabled/munin.conf
 restart apache
 open http://device_ip/munin in browser
 ```
-Munin comes default with a bunch of plugins installed & enabled, so you should get graphs generated within 5-10mins, plugins/graphs can be toggled with symlinks in /etc/munin/plugins/ followed be a service restart.
+Munin comes default with a bunch of plugins installed & enabled, so you should get graphs generated within 5-10mins, plugins/graphs can be toggled with symlinks/filus in /etc/munin/plugins/ followed be a service restart. (systemctl munin-node restart)
 
 # Munin Trunk Recorder call activity plugin
-It works by using uploadScript setting to copythe json call details file to a chosen folder, then the munin plugin processes those json files for data to graph. Currently it just graphs total calls per hour rate, though the time rate is adjustable depending on you activity levels.
+It works by using uploadScript setting to copy the json call details file to a chosen folder, then the munin plugin processes those json files for data to graph. Currently it just graphs total calls per hour rate, though the time rate is adjustable depending on you activity levels.
 
-Create the following file and symlink it
+Create the following file
 
 ```
 #!/usr/bin/env python3
-#/usr/share/munin/plugins/trunkrecorder-munin.py
+#/etc/munin/plugins/trunkrecorder
 import os
 import sys
 import datetime
@@ -86,7 +86,7 @@ print("trunk.value " + str(count))
 then add the following to bottom of /etc/munin/plugin-conf.d/munin-node
 
 ```
-[trunkrecorder-munin.py]
+[trunkrecorder]
 user root
 group root
 ```
