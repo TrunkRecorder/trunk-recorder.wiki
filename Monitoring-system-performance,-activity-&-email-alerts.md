@@ -144,3 +144,6 @@ more details:
 http://guide.munin-monitoring.org/en/latest/tutorial/alert.html
 
 http://guide.munin-monitoring.org/en/latest/reference/plugin.html#fieldname-critical
+
+### Trunk Player plugin
+https://github.com/ScanOC/trunk-player/wiki/Trunk-Player-Munin-Stats-Plugin
