@@ -81,8 +81,6 @@ print("trunk.value " + str(count))
 
 ```
 
-`ln -s /usr/share/munin/plugins/trunkrecorder-munin.py /etc/munin/plugins/`
-
 then add the following to bottom of /etc/munin/plugin-conf.d/munin-node
 
 ```
@@ -93,7 +91,7 @@ group root
 
 restart munin
 
-`/etc/init.d/munin-node restart`
+`systemctl munin-node restart`
 
 to see if plugin enabled run:
 
@@ -101,7 +99,7 @@ to see if plugin enabled run:
 
 to test run plugin to see if working:
 
-`munin-run trunkrecorder-munin.py`
+`munin-run trunkrecorder`
 
 Here is the python code that must be called by uploadScript feature of trunk recorder, either add it to your existing python script or add one
 
