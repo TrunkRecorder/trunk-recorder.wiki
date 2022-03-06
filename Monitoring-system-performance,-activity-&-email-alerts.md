@@ -35,7 +35,7 @@ Munin comes default with a bunch of plugins installed & enabled, so you should g
 # Munin Trunk Recorder call activity plugin
 It works by using uploadScript setting to copy the json call details file to a chosen folder, then the munin plugin processes those json files for data to graph. Currently it just graphs total calls per hour rate, though the time rate is adjustable depending on you activity levels.
 
-Create the following file
+Create the following file and set to permissions 744
 
 ```
 #!/usr/bin/env python3
