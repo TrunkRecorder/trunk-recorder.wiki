@@ -1,3 +1,4 @@
+Currently this script is written for trunk recorder inn docker. And will email you if it runs out of digitalRecorders, ie too many simultaneous calls at once to record. 
 
 ```
 #!/usr/bin/python3
