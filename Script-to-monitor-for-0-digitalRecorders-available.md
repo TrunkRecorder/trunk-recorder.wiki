@@ -14,7 +14,7 @@ timeSpan = '62m'#get logs back this far, set to how often cron called (maybe plu
 dockerTrunkContainer = 'trunk_recorder'
 alertCommand = 'swaks --to email@address.com --from "email@address.com" --header "Subject: Trunk Recorder Error: 0 Recorders" --body "Trunk Recorder ran out of recorders" --server smtp.server.com:587 --auth LOGIN --auth-user "email@address.com" --auth-password "SMTPPASSWORD" -tls'
 
-proc = subprocess.check_output('docker logs --since '+timeSpan+' trunk_recorder',stderr=subprocess.STDOUT,shell=True)
+proc = subprocess.check_output('docker logs --since '+timeSpan+' '+dockerTrunkContainer,stderr=subprocess.STDOUT,shell=True)
 
 noRecorders = 0
 
