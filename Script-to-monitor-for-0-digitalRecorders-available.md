@@ -1,4 +1,5 @@
 Currently this script is written for trunk recorder inn docker. And will email you if it runs out of digitalRecorders, ie too many simultaneous calls at once to record. 
+An example command you could use if not running tr in docker: 'journalctl --no-pager -u trunk-recorder.service --since "62 minutes ago"'
 
 ```
 #!/usr/bin/python3
