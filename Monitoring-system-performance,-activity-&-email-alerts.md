@@ -30,7 +30,7 @@ ln -s /etc/munin/apache24.conf /etc/apache2/conf-enabled/munin.conf
 restart apache
 open http://device_ip/munin in browser
 ```
-Munin comes default with a bunch of plugins installed & enabled, so you should get graphs generated within 5-10mins, plugins/graphs can be toggled with symlinks/filus in /etc/munin/plugins/ followed be a service restart. (systemctl munin-node restart)
+Munin comes default with a bunch of plugins installed & enabled, so you should get graphs generated within 5-10mins, plugins/graphs can be toggled with symlinks/files in /etc/munin/plugins/ followed be a service restart. (systemctl munin-node restart)
 
 # Munin Trunk Recorder call activity plugin
 ![Capture](https://user-images.githubusercontent.com/1000743/157113374-504e135b-6a40-4068-9103-48e60b5097f2.JPG)
@@ -41,7 +41,7 @@ Create the following file and set to permissions 744
 
 ```
 #!/usr/bin/env python3
-#/etc/munin/plugins/trunkrecorder
+#/etc/munin/plugins/trunkrecorder-munin.py
 import os
 import sys
 import datetime
@@ -52,41 +52,84 @@ timeSpan = 3600 #seconds, call rate per
 title = "Trunk Recorder Calls/Hour"
 logDir = '/var/log/munin/trunkrecorder-munin'
 
-if('config' in sys.argv):
-	print('graph_title '+title)
-	print('graph_vlabel Call Count')
-	print('graph_printf %.0lf' )	
-	print('graph_category trunkrecorder')
-	print('trunk.label Total')
-	print('trunk.type GAUGE')
-	print('trunk.draw AREA')	
-	print('trunk.critical 1:') #alert if falls to 0, email config must be setup too
+### temp storage between runs, incase next run doesnt have listener count
+tgStore = open("/var/log/munin/trunkrecorder-munin/talkgroups.txt", "a+")
+tgStore.seek(0)#needed as append puts pointer at end
+try:
+	talkGroups = json.load(tgStore)
+except:
+	talkGroups = {}
 
-	sys.exit()
+totalCount = 0
 
-
-count = 0
 for filename in os.listdir(logDir):
 	if 'json' in filename:
 		jsonpath = logDir+'/'+filename
 		with open(jsonpath, 'r') as f:
-		  jsonData = json.load(f)
-		talkgroup = jsonData['talkgroup']
+			try:
+				jsonData = json.load(f)
+			except:
+				continue
+		talkgroup = str(jsonData['talkgroup'])#need as str as becoming dict key
 		
 		if(time.time() - jsonData['start_time'] > timeSpan): #1 hour (calls per hour)
 			os.remove(jsonpath)
 		else:
-			count+=1
+			totalCount+=1
+			
+			if talkgroup in talkGroups:
+				talkGroups[talkgroup]['count']+=1
+				talkGroups[talkgroup]['talkgroup_tag'] = jsonData['talkgroup_tag']#incase tag changes
+			else:
+				talkGroups[talkgroup] = {'talkgroup_tag': jsonData['talkgroup_tag'], 'count': 1 }
 
 
-print("trunk.value " + str(count))
+#sort talkGroups dict
+talkGroups = {i:talkGroups[i] for i in sorted(talkGroups.keys())}
+
+if('config' in sys.argv):
+	print('graph_title '+title)
+	print('graph_vlabel Call Count')
+	print('graph_printf %.0lf' )
+	print('graph_category trunkrecorder')
+	print('total.label Total')
+	print('total.draw AREA')
+	print('total.colour e3e3e3')
+	print('total.critical 1:') #alert if falls to 0, email config must be setup too
+	
+	for id, data in talkGroups.items():
+		#print(id +'.draw AREASTACK')
+		print(id +'.label '+ id +':'+data['talkgroup_tag'])
+
+
+	sys.exit()
+
+
+
+print("total.value " + str(totalCount))
+
+for id, data in talkGroups.items():
+	print(str(id)+'.value '+str(data['count']))
+
+### update temp storage
+
+#set count to 0
+for id in talkGroups:
+	talkGroups[id]['count'] = 0
+#set count to 0
+
+tgStore.seek(0)
+tgStore.truncate()
+tgStore.write(json.dumps(talkGroups))
+tgStore.close()
+###
 
 ```
 
 then add the following to bottom of /etc/munin/plugin-conf.d/munin-node
 
 ```
-[trunkrecorder]
+[trunkrecorder.py]
 user root
 group root
 ```
