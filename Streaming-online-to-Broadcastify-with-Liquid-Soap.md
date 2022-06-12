@@ -58,7 +58,7 @@ This will download the docker image, created the container, set it autostart and
 
 ## Stream config setup
 
-I run multiple streams, so I put the common code in a file called stream.inc and then put the individual settings for each in a .liq file and include stream.inc from each.
+I run multiple streams, so I put the common code in a file called stream.inc and then put the individual settings for each in a .liq file and include stream.inc from each. (according to .yaml above) these files go in `/root/radio/streams/`
 
 Here is my stream.inc
 ```
