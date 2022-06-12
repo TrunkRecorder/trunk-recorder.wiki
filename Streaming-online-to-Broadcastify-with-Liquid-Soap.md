@@ -50,7 +50,7 @@ services:
 
 Note the command section for each stream, this is the liquidsoap config file that is run for each stream config below, and in this case located in /root/radio/streams on the host. You must create matching directory structure on local machine as specified in volume section to be mounted, in this case: `/root/radio/media/` for recordings and `/root/radio/streams/` to put the streamX.liq and stream.inc into
 
-Add '/var/run/liquidsoap:/var/run/liquidsoap' volume to your trunk recorder docker config, for them to share.
+Add `/var/run/liquidsoap:/var/run/liquidsoap` volume to your trunk recorder docker config, for them to share.
 
 To then start (once configs are setup below) use
 `docker-compose -f liquidsoap.yaml up`
