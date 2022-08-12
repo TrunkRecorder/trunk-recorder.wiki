@@ -84,5 +84,5 @@ launchctl start trunk-recorder.plist
 ```
 To permanently unload the service using the following command:
 ```
-sudo launchctl load trunk-recorder.plist
+sudo launchctl unload trunk-recorder.plist
 ```
