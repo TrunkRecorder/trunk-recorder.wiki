@@ -58,7 +58,7 @@ Modify the sample .plist file below to meet your environment. You'll need to mod
 </dict>
 </plist>
 ```
-Ensure the .plist file ownership is set to root:wheel. If use used another editor to create or modify the .plist, or if it is copied from another location on the system, the service may not start unless file ownership has been set correctly. 
+Ensure the .plist file ownership is set to root:wheel. If you used another editor to create or modify the .plist, or if it is copied from another location on the system, the service may not start unless file ownership has been set correctly. 
 Use ```ls -al trunk-recorder.plist``` to ensure the ownership looks similar to below:
 ```
 -rw-r--r--  1 root  wheel  856 Aug 12 11:55 trunk-recorder.plist
