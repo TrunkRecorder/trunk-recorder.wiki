@@ -22,7 +22,7 @@ Create a new plist file to define the service.
 ```
 sudo vi trunk-recorder.plist
 ```
-Modify the sample plist file below to meet your environment. You'll need to modify the **Program**, **WorkingDirectory**, **EnvironmentVariables**, **UserName**, and **GroupName** at a minimum. Make sure that your PATH includes the directory(s) where sox and fdkaac are installed. You can use the command ```which sox fdkaac``` to find their locations.
+Modify the sample .plist file below to meet your environment. You'll need to modify the **Program**, **WorkingDirectory**, **EnvironmentVariables**, **UserName**, and **GroupName** at a minimum. Make sure that your PATH includes the directory(s) where sox and fdkaac are installed. You can use the command ```which sox fdkaac``` to find their locations.
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -58,17 +58,31 @@ Modify the sample plist file below to meet your environment. You'll need to modi
 </dict>
 </plist>
 ```
-Load the service using the following command.
+Ensure the .plist file ownership is set to root:wheel. If use used another editor to create or modify the .plist, or if it is copied from another location on the system, the service may not start unless file ownership has been set correctly. 
+Use ```ls -al trunk-recorder.plist``` to ensure the ownership looks similar to below:
+```
+-rw-r--r--  1 root  wheel  856 Aug 12 11:55 trunk-recorder.plist
+```
+
+If the file does not have the correct permissions, reset root ownership with the following command:
+```
+sudo chown root:wheel trunk-recorder.plist
+```
+Load the service using the following command:
 ```
 sudo launchctl load trunk-recorder.plist
 ```
-Verify that the service is running using one of the following two commands.
+Verify that the service is running using one of the following two commands:
 ```
 sudo launchctl list | grep trunk-recorder
 ps -ef | grep trunk-recorder
 ```
-To restart, or temporary stop and start the service, use the following commands.
+To restart, or temporary stop and start the service, use the following commands:
 ```
 launchctl stop trunk-recorder.plist
 launchctl start trunk-recorder.plist
+```
+To permanently unload the service using the following command:
+```
+sudo launchctl load trunk-recorder.plist
 ```
