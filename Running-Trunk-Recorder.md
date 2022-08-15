@@ -79,8 +79,8 @@ ps -ef | grep trunk-recorder
 ```
 To restart, or temporary stop and start the service, use the following commands:
 ```
-launchctl stop trunk-recorder.plist
-launchctl start trunk-recorder.plist
+sudo launchctl stop trunk-recorder.plist
+sudo launchctl start trunk-recorder.plist
 ```
 To permanently unload the service using the following command:
 ```
