@@ -156,7 +156,7 @@ Currently, Docker image builds are triggered by the following events:
 There are some package name changes for v20 compared to previous iterations of Ubuntu. The lines below should install all needed packages on v20. 
 
 ```bash
-sudo apt install -y gr-osmosdr osmo-sdr libosmosdr0 libosmosdr-dev libuhd3.15.0 libuhd-dev gnuradio-dev libgnuradio-uhd3.8.1 libgnuradio-osmosdr0.2.0 
+sudo apt install -y gr-osmosdr osmo-sdr libosmosdr0 libosmosdr-dev libuhd4.1.0 libuhd-dev gnuradio-dev libgnuradio-uhd3.10.1 libgnuradio-osmosdr0.2.0 
 ```
 
 Additional packages, only if using HackRF:
