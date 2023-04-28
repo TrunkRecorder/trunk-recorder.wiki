@@ -42,5 +42,8 @@ Trunk Recorder 4.0 introduced an API to allow users to build plugins to develop 
 | [trunk-recorder-mqtt-status](https://github.com/taclane/trunk-recorder-mqtt-status) (community fork) | Trunk Recorder status and unit updates over MQTT.|
 | [trunk-recorder-mqtt-statistics](https://github.com/robotastic/trunk-recorder-mqtt-statistics) | Trunk Recorder call info over MQTT.|
 
+## Community Resources
+Trunk-recorder can be extended through the use of scripts and plugins.  Some examples can be found [here](https://github.com/robotastic/trunk-recorder/wiki/Community-Scripts-and-Resources).
+
 ___
 * [[FAQ]]
