@@ -35,7 +35,7 @@ By default, Trunk Recorder records and dumps recorded audio files into a directo
 * [Rdio Scanner](https://github.com/chuot/rdio-scanner), provides a good looking, scanner style interface for listening to Trunk-Recorder.
 
 ## Trunk Recorder Plugins
-Trunk Recorder 4.0 introduced an API to allow users to build plugins to develop custom upload workflows or reporting mechanisms. Development notes for this API can be found [here](https://github.com/robotastic/trunk-recorder/blob/master/docs/notes/PLUGIN-SYSTEM.md).  Some available plugins are listed below:
+Trunk Recorder 4.0 introduced an API to allow users to build plugins to develop custom upload workflows or reporting mechanisms. Development notes for this [API](https://github.com/robotastic/trunk-recorder/blob/master/trunk-recorder/plugin_manager/plugin_api.h) can be found [here](https://github.com/robotastic/trunk-recorder/blob/master/docs/notes/PLUGIN-SYSTEM.md).  Some available plugins are listed below:
 | Name | Description |
 | ---- | ----------- |
 | [trunk-recorder-mqtt-status](https://github.com/robotastic/trunk-recorder-mqtt-status) | Trunk Recorder status over MQTT.|
