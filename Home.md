@@ -34,7 +34,7 @@ By default, Trunk Recorder records and dumps recorded audio files into a directo
   * See v2 and a "live" version at [rosecitytransit/trunk-recorder:kcmscanner](https://github.com/rosecitytransit/trunk-recorder/tree/kcmscanner)
 * [Rdio Scanner](https://github.com/chuot/rdio-scanner), provides a good looking, scanner style interface for listening to Trunk-Recorder.
 
-## Community Plugins
+## Trunk Recorder Plugins
 Trunk Recorder 4.0 introduced an API to allow users to build plugins to develop custom upload workflows or reporting mechanisms. Development notes for this API can be found [here](https://github.com/robotastic/trunk-recorder/blob/master/docs/notes/PLUGIN-SYSTEM.md).  Some available plugins are listed below:
 | Name | Description |
 | ---- | ----------- |
