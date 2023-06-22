@@ -169,6 +169,18 @@ Additional packages for/and building Trunk Recorder (many listed below may have 
 sudo apt install -y git gcc cpp cmake make build-essential libboost-all-dev  libusb-dev fdkaac sox openssl libssl-dev curl libcurl4 libcurl4-openssl-dev pkg-config liborc-0.4-dev
 ```
 
+If you receive an error during the CMake process similar to the error below, you may need to add an additional package:
+```bash
+CMake Error at CMakeLists.txt:341 (add_executable):
+  Target "trunk-recorder" links to target "sndfile::sndfile" but the target
+  was not found.  Perhaps a find_package() call is missing for an IMPORTED
+  target, or an ALIAS target is missing?
+
+```
+This can be resolved by installing the libsndfile1-dev
+```bash
+sudo apt install libsndfile1-dev
+``` 
 
 # Ubuntu / Debian
 
