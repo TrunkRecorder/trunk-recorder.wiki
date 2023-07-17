@@ -1,3 +1,5 @@
+7/2023 UPDATE: https://github.com/gnuradio/pybombs has instructions for installing w/GNU Radio version 3.10. In the gnuradio.lwr recipe, comment out `uhd`, `qt5`, `qwt6`, `pyqt5`, `python-pyqtgraph`, `gtk3`. Under `config_opt`, I only removed `-DENABLE_GR_QTGUI=ON -DENABLE_GR_UHD=ON`.
+
 These are the steps used to do a minimal install of GNURadio and Trunk Recorder without a GUI/Desktop environment, or support for SDRs besides RTLs.
 
 1. Install a Minimal version of Ubuntu from here: https://help.ubuntu.com/community/Installation/MinimalCD (I picked Ubuntu 17.04 "Zesty Zapus", it may be better to use a LTS version instead)
