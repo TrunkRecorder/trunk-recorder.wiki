@@ -1,4 +1,4 @@
-7/2023 UPDATE: https://github.com/gnuradio/pybombs has instructions for installing w/GNU Radio version 3.10. In the gnuradio.lwr recipe, comment out `uhd`, `qt5`, `qwt6`, `pyqt5`, `python-pyqtgraph`, `gtk3`. Under `config_opt`, I only removed `-DENABLE_GR_QTGUI=ON -DENABLE_GR_UHD=ON`.
+7/2023 UPDATE: https://github.com/gnuradio/pybombs has instructions for installing w/GNU Radio version 3.10. In the gnuradio.lwr recipe, comment out `uhd`, `qt5`, `qwt6`, `pyqt5`, `python-pyqtgraph`, `gtk3`. Under `config_opt`, need to set `-DENABLE_GR_QTGUI=OFF -DENABLE_GR_UHD=OFF -DENABLE_GRC=OFF`.
 
 These are the steps used to do a minimal install of GNURadio and Trunk Recorder without a GUI/Desktop environment, or support for SDRs besides RTLs.
 
