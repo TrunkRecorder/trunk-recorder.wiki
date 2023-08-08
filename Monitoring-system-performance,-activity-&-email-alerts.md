@@ -24,10 +24,10 @@ rundir  /var/run/munin
 #
 tmpldir	/etc/munin/templates
 ```
-restart munin
+sudo systemctl restart munin
 ```
 ln -s /etc/munin/apache24.conf /etc/apache2/conf-enabled/munin.conf
-restart apache
+sudo systemctl restart apache2
 open http://device_ip/munin in browser
 ```
 Munin comes default with a bunch of plugins installed & enabled, so you should get graphs generated within 5-10mins, plugins/graphs can be toggled with symlinks/files in /etc/munin/plugins/ followed be a service restart. (systemctl munin-node restart)
@@ -137,7 +137,7 @@ group root
 
 restart munin
 
-`systemctl munin-node restart`
+`sudo systemctl restart munin-node`
 
 to see if plugin enabled run:
 
