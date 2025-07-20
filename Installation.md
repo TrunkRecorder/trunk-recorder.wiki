@@ -39,18 +39,22 @@ This will run docker & trunk recorder with the terminal attached, so you see any
 
 Docker Compose is a tool for running single or multi-container applications on Docker. A Compose file is used to define how the one or more containers that make up your application are configured. Once you have a Compose file, you can create and start your application with a single command.
 
+> [!IMPORTANT]  
+>It is recommended that you do not run Docker as root.  
+Be sure to follow the Linux post-installation steps for Docker Engine(https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) to ensure that your user can run Docker.
+
 To use trunk-recorder as part of a [Docker Compose](https://docs.docker.com/compose/) file first create a directory for the application to run:
 ```bash
-sudo mkdir -p /home/radio/trunk-recorder
+mkdir -p /home/radio/trunk-recorder
 ```
 Then copy your **config.json** and **talkgroup.csv** file to the newly created directory:
 ```bash
-sudo cp /path/to/config.json /home/radio/trunk-recorder
-sudo cp /path/to/talkgroup.csv /home/radio/trunk-recorder
+cp /path/to/config.json /home/radio/trunk-recorder
+cp /path/to/talkgroup.csv /home/radio/trunk-recorder
 ```
 Next, create a **docker-compose.yml** file:
 ```bash
-sudo vi /home/radio/trunk-recorder/docker-compose.yaml
+vi /home/radio/trunk-recorder/docker-compose.yaml
 ```
 The contents of the **docker-compose.yml** file should be similar to this:
 
@@ -67,7 +71,6 @@ services:
              {'max-size':'10m', 'max-file':'5'}
     volumes:
       - /var/run/dbus:/var/run/dbus 
-      - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket 
       - /home/radio/trunk-recorder:/app
       - /etc/localtime:/etc/localtime:ro
 ```
@@ -78,28 +81,28 @@ Modify your **config.json** file to ensure that the captureDir is set to a subdi
 Change to the home directory and start the Docker containers:
 ```bash
 cd /home/radio/trunk-recorder
-sudo docker-compose up
+docker-compose up
 ```
 Once you have confirmed trunk-recorder is running correctly, you can start the containers in detached (background) mode:
 ```bash
 cd /home/radio/trunk-recorder
-sudo docker-compose up -d
+docker-compose up -d
 ```
 ## Docker Compose Updates
 To update to the latest stable version using [Docker Compose](https://docs.docker.com/compose/) file:
 
 ```bash
-sudo docker pull robotastic/trunk-recorder:latest
-sudo docker-compose down
-sudo docker rm trunk-recorder
-sudo docker-compose up -d
+docker pull robotastic/trunk-recorder:latest
+docker-compose down
+docker rm trunk-recorder
+docker-compose up -d
 ```
 To update to a test/debug branch version using [Docker Compose](https://docs.docker.com/compose/) file:
 
 ```bash
-sudo docker build https://github.com/robotastic/trunk-recorder.git#<BRANCH-NAME> -t robotastic/trunk-recorder:<BRANCH-NAME>
-sudo docker-compose down
-sudo vi docker-compose.yaml
+docker build https://github.com/robotastic/trunk-recorder.git#<BRANCH-NAME> -t robotastic/trunk-recorder:<BRANCH-NAME>
+docker-compose down
+vi docker-compose.yaml
 ```
 ```yaml
 version: '3'
@@ -109,13 +112,16 @@ services:
     container_name: trunk-recorder
     restart: always
     privileged: true
+    logging:
+        options:
+             {'max-size':'10m', 'max-file':'5'}
     volumes:
       - /var/run/dbus:/var/run/dbus 
-      - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket 
-      - ./:/app
+      - /home/radio/trunk-recorder:/app
+      - /etc/localtime:/etc/localtime:ro
 ```
 ```bash
-sudo docker-compose up -d
+docker-compose up -d
 ```
 
 ## Docker notes and tips
