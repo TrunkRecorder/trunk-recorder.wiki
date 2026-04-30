@@ -133,3 +133,5 @@ Here is an example of config file for the RTL_SDR system P25 (11/28/2020):
 	"callTimeout": "3"
 }
 ````
+
+Note: this page does not include newer features like audio post-processing
